@@ -1,0 +1,2224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A14">
+<title>حفل الختام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>try{tailwind.config = { theme: { extend: { fontFamily: { sans: ['Tajawal', 'system-ui', 'sans-serif'] } } } }}catch(e){}</script>
+<!-- مكتبة QR صغيرة (اختيارية: بدونها يظهر الرابط نصاً فقط) -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+/* مصادر احتياطية لمكتبة QR إن تعذّر المصدر الأول */
+(function(){if(typeof qrcode==='function')return;var u=['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'],i=0;
+function n(){if(typeof qrcode==='function'||i>=u.length)return;var s=document.createElement('script');s.src=u[i++];s.onload=function(){if(typeof qrcode!=='function')n()};s.onerror=n;document.head.appendChild(s)}n()})();
+</script>
+<style>
+:root{
+  --bg:#070A14;--s1:#0E1424;--s2:#141B2E;--bd:#222B45;
+  --c1:#00E5FF;--c2:#7C4DFF;--c3:#FF3DCB;
+  --gold:#FFC857;--silver:#C9D4E8;--bronze:#E39A5B;
+  --ok:#2EE59D;--bad:#FF5C7A;--tx:#EAF0FF;--mut:#8A94B2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+body{background-image:radial-gradient(900px 520px at 88% -8%,rgba(124,77,255,.20),transparent 60%),radial-gradient(800px 480px at 4% 108%,rgba(0,229,255,.13),transparent 60%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+code{background:#0A1020;border:1px solid var(--bd);padding:.05rem .4rem;border-radius:6px;font-size:.85em}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 78%)}
+#app{position:relative;z-index:1;min-height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+[hidden]{display:none!important}
+
+/* ── مكوّنات عامة ── */
+.btn{min-height:44px;padding:.5rem 1.1rem;border-radius:14px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-weight:700;font-size:.95rem;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:inherit;text-align:center}
+.btn:hover{border-color:var(--c1);box-shadow:0 0 0 1px rgba(0,229,255,.25),0 0 18px rgba(0,229,255,.15)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;border-color:var(--bd)}
+.btn-pri{background:linear-gradient(135deg,var(--c1),var(--c2));color:#04101a;border-color:transparent}
+.btn-pri:hover{box-shadow:0 0 26px rgba(0,229,255,.38);border-color:transparent}
+.btn-ok{background:var(--ok);color:#03180f;border-color:transparent}
+.btn-bad{background:rgba(255,92,122,.12);border-color:rgba(255,92,122,.5);color:#ffa3b5}
+.btn-sm{min-height:38px;padding:.3rem .85rem;font-size:.85rem;border-radius:11px}
+@media (pointer:coarse){.btn-sm{min-height:44px}}
+.card{background:rgba(20,27,46,.95);border:1px solid var(--bd);border-radius:20px;padding:1.1rem}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .card,.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09)}
+}
+.glass{border-radius:22px}
+.hover-card{transition:.2s}
+.hover-card:hover{border-color:rgba(0,229,255,.55);box-shadow:0 0 28px rgba(0,229,255,.12);transform:translateY(-2px)}
+.icon-badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(124,77,255,.22));border:1px solid rgba(0,229,255,.3);flex:none}
+.inp{width:100%;min-height:44px;background:#0A1020;border:1px solid var(--bd);border-radius:12px;color:var(--tx);padding:.5rem .8rem;font-family:inherit;font-size:1rem}
+.inp:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+textarea.inp{line-height:1.7;resize:vertical}
+select.inp{appearance:auto}
+.lbl{display:block;font-size:.82rem;color:var(--mut);margin-bottom:.3rem;font-weight:500}
+.h3{font-size:1.05rem;font-weight:800;margin:0 0 .6rem}
+.glow-text{background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-block;padding:.2rem .85rem;border-radius:999px;border:1px solid rgba(0,229,255,.35);color:var(--c1);font-size:.78rem;letter-spacing:.18em;font-weight:700;background:rgba(0,229,255,.06)}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.15rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--bd);color:var(--mut)}
+.badge.ok{color:var(--ok);border-color:rgba(46,229,157,.4)}
+.badge.bad{color:var(--bad);border-color:rgba(255,92,122,.45)}
+.badge.gold{color:var(--gold);border-color:rgba(255,200,87,.45)}
+.text-mut{color:var(--mut)}.text-bad{color:var(--bad)}.text-ok{color:var(--ok)}.text-gold{color:var(--gold)}
+.warnbox{border:1px solid rgba(255,200,87,.45);background:rgba(255,200,87,.07);border-radius:14px;padding:.7rem .9rem;color:#ffe3a6;font-size:.9rem}
+.errbox{border:1px solid rgba(255,92,122,.5);background:rgba(255,92,122,.08);border-radius:14px;padding:.7rem .9rem;color:#ffb3c1;font-size:.9rem}
+.fade-in{animation:fadeIn .7s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--c1);animation:rot 1s linear infinite;margin:0 auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ── toast / modal ── */
+#toast-root{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:#101a30;border:1px solid var(--bd);padding:.6rem 1rem;border-radius:12px;opacity:0;transform:translateY(8px);transition:.25s;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:none}
+.toast.bad{border-color:var(--bad);color:#ffb3c1}.toast.ok{border-color:var(--ok);color:#a6f5d3}
+.modal-back{position:fixed;inset:0;background:rgba(3,5,12,.75);backdrop-filter:blur(6px);z-index:110;display:grid;place-items:center;padding:1rem}
+.modal{width:100%;max-width:440px}
+.qr-full{position:fixed;inset:0;z-index:115;background:rgba(3,5,12,.92);display:grid;place-items:center;padding:1rem;cursor:pointer}
+.qr-full .qrbig{width:min(86vw,78vh);aspect-ratio:1/1;background:#fff;border-radius:22px;padding:10px}
+
+/* ── تبويبات وجداول وإدارة ── */
+.adm{max-width:1280px;margin:0 auto;padding:1rem}
+.adm-head{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:.8rem}
+.tab{flex:none;min-height:44px;padding:.4rem 1.1rem;border-radius:12px;border:1px solid var(--bd);background:var(--s1);color:var(--mut);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem}
+.tab.on{color:#04101a;background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{color:var(--mut);font-weight:500;text-align:right;padding:.5rem .6rem;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tbl td{padding:.6rem;border-bottom:1px solid rgba(34,43,69,.6);vertical-align:middle}
+.tbl tr.r1 td{background:rgba(255,200,87,.06)}.tbl tr.r2 td{background:rgba(201,212,232,.05)}.tbl tr.r3 td{background:rgba(227,154,91,.05)}
+.tbl .sub{display:block;color:var(--mut);font-size:.78rem}
+.stepper{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.step{padding:.2rem .8rem;border-radius:999px;border:1px solid var(--bd);color:var(--mut);font-size:.82rem;font-weight:700}
+.step.on{color:#04101a;background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;box-shadow:0 0 16px rgba(0,229,255,.3)}
+.stat{background:#0A1020;border:1px solid var(--bd);border-radius:14px;padding:.7rem;text-align:center}
+.stat-n{font-size:1.7rem;font-weight:900;color:var(--c1)}.stat-l{font-size:.78rem;color:var(--mut)}
+.timer-adm{font-size:3rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;color:var(--c1)}
+.timer-adm.warn{color:var(--bad)}
+.segs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.seg{min-height:44px;padding:.4rem 1rem;border-radius:12px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font-weight:700;cursor:pointer;font-family:inherit}
+.seg.on{border-color:var(--c1);background:rgba(0,229,255,.12);box-shadow:0 0 16px rgba(0,229,255,.2)}
+.range{width:100%;accent-color:var(--c1);height:34px}
+.tie{border:1px solid rgba(255,200,87,.45);background:rgba(255,200,87,.06);border-radius:14px;padding:.8rem;display:grid;gap:.6rem;margin-bottom:.6rem}
+.tie.done{border-color:rgba(46,229,157,.35);background:rgba(46,229,157,.05)}
+.person{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(34,43,69,.6)}
+.person:last-child{border-bottom:none}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--c1)}
+
+/* ── شاشة العرض ── */
+.stage{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.stage-main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:clamp(1rem,3vw,2.5rem);gap:1rem;min-height:100vh}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.33;animation:floaty 18s ease-in-out infinite;pointer-events:none}
+.o1{width:520px;height:520px;background:var(--c2);top:-160px;right:-120px}
+.o2{width:480px;height:480px;background:var(--c1);bottom:-180px;left:-140px;animation-delay:-8s}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+.st-head{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem);padding:.7rem 1.2rem;border-radius:22px}
+.st-txt{min-width:0}
+.st-logo{height:clamp(40px,6vw,90px);width:auto;max-width:34vw;border-radius:12px;object-fit:contain;flex:none}
+.st-title{font-weight:800;font-size:clamp(1.2rem,2.6vw,2.2rem);line-height:1.2}
+.st-sub{color:var(--c1);font-size:clamp(.85rem,1.4vw,1.1rem)}
+.center-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2rem}
+.idle-logo{height:clamp(80px,14vw,150px);width:auto;border-radius:20px;object-fit:contain}
+.idle-title{font-size:clamp(2.2rem,6.5vw,5.5rem);font-weight:900;line-height:1.2;margin:0}
+.idle-sub{font-size:clamp(1rem,2.2vw,1.8rem);color:var(--mut);margin:0}
+.pulse-line{width:min(320px,60vw);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--c1),var(--c3),transparent);animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.3;transform:scaleX(.5)}50%{opacity:1;transform:scaleX(1)}}
+.idle-wait{color:var(--mut);letter-spacing:.05em}
+.wheel-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:0}
+#wheel{width:min(88vw,70vh,780px);aspect-ratio:1/1;display:block}
+.wheel-res{min-height:3.2rem;font-size:clamp(1.4rem,3.4vw,2.8rem);font-weight:900;text-align:center}
+.spot{flex:1;display:grid;gap:clamp(1rem,3vw,3rem);grid-template-columns:1fr;align-items:center}
+@media(min-width:1000px){.spot{grid-template-columns:1fr minmax(300px,34%)}}
+.spot-card{position:relative;background:linear-gradient(160deg,rgba(20,27,46,.95),rgba(14,20,36,.8));border:1px solid rgba(0,229,255,.3);border-radius:28px;padding:clamp(1.4rem,4vw,3.4rem);box-shadow:0 0 70px rgba(124,77,255,.18)}
+.spot-num{position:absolute;top:1rem;left:1.2rem;font-size:clamp(3rem,9vw,7rem);font-weight:900;color:rgba(0,229,255,.1);line-height:1}
+.spot-name{font-size:clamp(2.2rem,6.5vw,5.4rem);font-weight:900;margin:0;line-height:1.2}
+.spot-proj{margin-top:.6rem;font-size:clamp(1.2rem,2.8vw,2.3rem);font-weight:700;color:var(--c1)}
+.spot-bio{margin-top:1rem;font-size:clamp(1rem,1.9vw,1.55rem);color:var(--mut);line-height:1.8;max-width:42ch}
+.spot-side{display:flex;flex-direction:column;gap:1rem;align-items:stretch}
+.timer-box{text-align:center;border:1px solid var(--bd);border-radius:24px;padding:1rem;background:rgba(14,20,36,.8)}
+.timer-lbl{color:var(--mut);font-size:.95rem}
+.timer.done{color:var(--ok)}
+.who-card{overflow:hidden}
+.spot-body{display:flex;gap:1.2rem;align-items:center;justify-content:space-between;position:relative}
+.spot-txt{min-width:0;flex:1}
+.spot-link{margin-top:.8rem;color:var(--c1);font-size:clamp(.85rem,1.3vw,1.1rem);word-break:break-all;opacity:.9}
+.spot-qr{flex:none;width:clamp(96px,11vw,150px);text-align:center;color:var(--mut)}
+.spot-qr .qr{background:#fff;border-radius:12px;padding:6px;overflow:hidden}
+.spot-qr small{display:block;margin-top:.3rem;font-size:.7rem}
+.drawn-strip{max-height:12vh;overflow:hidden;display:flex;flex-wrap:wrap;gap:.4rem .5rem;align-items:center;padding:.6rem .9rem;border-radius:18px}
+.ds-t{color:var(--mut);font-weight:700;font-size:.85rem;margin-inline-end:.3rem}
+.ds-c{font-size:.85rem;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--bd);color:var(--mut)}
+.ds-c.on{border-color:var(--c1);color:var(--tx)}
+.timer{font-size:clamp(3rem,min(9vw,14vh),7.5rem);font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;line-height:1.1;color:var(--tx)}
+.timer.warn{color:var(--bad);text-shadow:0 0 30px rgba(255,92,122,.5)}
+.timer.end{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.qr-box{text-align:center;border:1px solid rgba(0,229,255,.35);border-radius:24px;padding:1rem;background:rgba(14,20,36,.85);box-shadow:0 0 40px rgba(0,229,255,.15)}
+.qr{width:min(100%,300px);aspect-ratio:1/1;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff}
+.qr-t{margin-top:.7rem;font-weight:900;font-size:1.3rem}
+.qr-link{margin-top:.2rem;color:var(--mut);font-size:.78rem;direction:ltr;word-break:break-all}
+.lock-box{text-align:center;padding:1rem;border:1px solid var(--bd);border-radius:20px;color:var(--mut);font-weight:700}
+.voters{text-align:center;color:var(--ok);font-weight:700;min-height:1.5rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-inline-end:.4rem;animation:pl 1.6s infinite}
+.runoff{flex:1;display:grid;gap:1.5rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:1000px){.runoff{grid-template-columns:1fr minmax(300px,34%)}}
+.runoff-names{display:grid;gap:1rem}
+.runoff-chip{padding:1.2rem 1.6rem;border-radius:22px;border:1px solid rgba(255,61,203,.5);background:rgba(255,61,203,.07);font-size:clamp(1.5rem,4vw,3rem);font-weight:900;text-align:center}
+.runoff-chip small{display:block;font-size:.4em;color:var(--mut);font-weight:500}
+.stage-tools{position:fixed;bottom:14px;left:14px;z-index:20;display:flex;gap:.4rem;opacity:0;transition:.4s}
+.stage-tools.show{opacity:.9}
+.tool-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--bd);background:rgba(14,20,36,.85);color:var(--tx);cursor:pointer;font-size:1.1rem}
+.conn{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:30;color:#ffd7a1;font-size:.85rem}
+.podium{flex:1;display:flex;flex-direction:column;gap:1rem}
+.pod-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,2vw,1.5rem);align-items:end;max-width:1300px;width:100%;margin:0 auto}
+.pod-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-width:0}
+.pod-who{min-height:8rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.3rem;padding:0 .3rem .8rem;opacity:0;transform:translateY(20px);transition:.7s}
+.pod-col.rev .pod-who{opacity:1;transform:none}
+.pod-name{font-weight:900;font-size:clamp(1.1rem,2.6vw,2.4rem);line-height:1.25}
+.pod-proj{color:var(--mut);font-size:clamp(.8rem,1.4vw,1.2rem)}
+.pod-score{font-weight:800;font-size:clamp(1rem,2vw,1.6rem);color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.pod-score small{color:var(--mut);font-weight:500}
+.pod-tag{font-size:.8rem;color:var(--c3);font-weight:700}
+.pod-sep{height:.6rem}
+.pod-block{width:100%;border-radius:18px 18px 0 0;display:grid;place-items:center;font-weight:900;font-size:clamp(2.5rem,8vw,6rem);border:1px solid var(--bd);border-bottom:none;background:linear-gradient(180deg,rgba(20,27,46,.9),rgba(14,20,36,.6));color:#2a3354;transition:.7s}
+.pod-1 .pod-block{height:46vh}.pod-2 .pod-block{height:34vh}.pod-3 .pod-block{height:26vh}
+.pod-col.rev .pod-block{color:#04101a}
+.pod-1.rev .pod-block{background:linear-gradient(180deg,#ffe29a,var(--gold));box-shadow:0 0 60px rgba(255,200,87,.45)}
+.pod-2.rev .pod-block{background:linear-gradient(180deg,#eef3ff,var(--silver));box-shadow:0 0 40px rgba(201,212,232,.35)}
+.pod-3.rev .pod-block{background:linear-gradient(180deg,#f6c391,var(--bronze));box-shadow:0 0 40px rgba(227,154,91,.35)}
+.pod-col.new .pod-block{animation:pop .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{0%{transform:scaleY(.15);transform-origin:bottom}100%{transform:scaleY(1);transform-origin:bottom}}
+
+/* ── صفحة الجمهور والمحكّم ── */
+.vp{max-width:520px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+.vp-head{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;padding-top:8px}
+.vp-head img{height:40px;width:auto;border-radius:8px}
+.vp-title{font-weight:800;font-size:1.05rem}
+.vp-card{padding:1.4rem;text-align:center}
+.vp-name{font-size:1.9rem;font-weight:900;margin:.2rem 0;line-height:1.3}
+.vp-proj{color:var(--c1);font-weight:700}
+.vp-msg{font-size:1.15rem;font-weight:700;line-height:1.8}
+.stars{display:flex;justify-content:center;gap:.3rem;margin:1.2rem 0 .4rem}
+.star{width:58px;height:58px;font-size:2.7rem;line-height:1;background:none;border:none;color:#2a3354;cursor:pointer;transition:.15s;padding:0;font-family:inherit}
+.star.on{color:var(--gold);text-shadow:0 0 18px rgba(255,200,87,.6);transform:scale(1.08)}
+.star-word{min-height:1.6rem;color:var(--gold);font-weight:800}
+.rate-row{margin:1.1rem 0;text-align:right}
+.rate-lbl{font-weight:700;margin-bottom:.5rem;display:flex;justify-content:space-between}
+.rate-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.rate-btn{min-height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font-weight:800;font-size:1.1rem;cursor:pointer;font-family:inherit}
+.rate-btn.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#04101a;border-color:transparent;box-shadow:0 0 16px rgba(0,229,255,.35)}
+.cand{display:block;width:100%;min-height:64px;margin:.5rem 0;border-radius:16px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font-size:1.2rem;font-weight:800;cursor:pointer;font-family:inherit;padding:.6rem}
+.cand.on{border-color:var(--c3);background:rgba(255,61,203,.12);box-shadow:0 0 18px rgba(255,61,203,.25)}
+
+/* ── شريط التنقل العلوي (زجاجي + أيقونات) ── */
+.topnav{position:sticky;top:0;z-index:40;display:flex;gap:.35rem;justify-content:center;padding:.5rem;margin:0 0 1rem;border-radius:20px;background:rgba(14,20,36,.72);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav-btn{flex:1;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.3rem .4rem;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;transition:.18s}
+.nav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.nav-btn.on{color:var(--c1);background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.4);box-shadow:0 0 18px rgba(0,229,255,.2)}
+@media(min-width:700px){.nav-btn{flex-direction:row;gap:.5rem;font-size:.92rem}}
+
+/* ── تقسيم شاشة العرض: اليمين القرعة/QR، اليسار المتسابق ── */
+.show-grid{flex:1;display:grid;gap:clamp(1rem,3vw,2.5rem);grid-template-columns:1fr;align-items:stretch}
+@media(min-width:1000px){.show-grid{grid-template-columns:minmax(380px,46%) 1fr}}
+.vis-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:clamp(.8rem,2vw,1.6rem);min-height:min(56vh,600px)}
+.vis-cnt{display:flex;align-items:baseline;gap:.6rem;color:var(--mut);font-weight:700}
+.vis-cnt b{font-size:clamp(2rem,4vw,3.4rem);color:var(--tx);font-weight:900}
+.vis-host{width:100%;display:flex;justify-content:center}
+.vis-host #wheel{width:min(100%,66vh);aspect-ratio:1/1;display:block}
+.reel{--rh:clamp(64px,10vh,104px);position:relative;width:100%;height:calc(var(--rh) * 5);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)}
+.reel-win{position:absolute;left:4%;right:4%;top:calc(var(--rh) * 2);height:var(--rh);border:2px solid var(--c1);border-radius:18px;background:rgba(0,229,255,.06);box-shadow:0 0 30px rgba(0,229,255,.5),inset 0 0 24px rgba(0,229,255,.16);pointer-events:none;z-index:2}
+.reel-row{position:absolute;top:0;left:0;right:0;height:var(--rh);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--rh) * .42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1.2rem;will-change:transform,opacity}
+.reel-row.hit{color:var(--c1);text-shadow:0 0 24px rgba(0,229,255,.7)}
+.who-card{position:relative;padding:clamp(1.4rem,4vw,3.2rem);border-radius:28px;display:flex;flex-direction:column;justify-content:center;min-height:min(34vh,320px)}
+.who-card.ph{align-items:center;text-align:center}
+.who-q{font-size:clamp(5rem,16vw,12rem);font-weight:900;line-height:1;color:rgba(0,229,255,.25);animation:pl 2.2s ease-in-out infinite}
+.who-card.rv{animation:revealIn .9s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes revealIn{from{opacity:0;transform:scale(.9) translateY(24px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.info-col{display:flex;flex-direction:column;gap:1rem;justify-content:center}
+
+/* تخطيط احتياطي إن تعذّر تحميل Tailwind (انقطاع الإنترنت) */
+.grid{display:grid}
+@media(min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:col-span-2{grid-column:span 2/span 2}}
+@media(min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="app"><div style="min-height:100vh;display:grid;place-items:center"><div class="spin"></div></div></div>
+<canvas id="fx"></canvas>
+<div id="toast-root"></div>
+<div id="modal-root"></div>
+
+<!-- ═════════ إعدادات Firebase (مهم قبل النشر) ═════════
+     الصق هنا كائن firebaseConfig الخاص بمشروعك بدل null، ليعمل الرابط على كل الأجهزة
+     (هواتف الجمهور والمحكّمين) وتصبح روابط QR قصيرة وواضحة.
+     مثال:
+     (أو Supabase: window.GALA_SUPABASE_CONFIG = { url: "https://xxxx.supabase.co", key: "sb_publishable_..." };)
+     window.GALA_FIREBASE_CONFIG = {
+       apiKey: "...", authDomain: "...", databaseURL: "https://xxxx-default-rtdb.firebaseio.com",
+       projectId: "...", appId: "..."
+     };
+-->
+<script>
+window.GALA_FIREBASE_CONFIG = null;
+window.GALA_SUPABASE_CONFIG = null;
+</script>
+
+<script type="module">
+/* ═══════════════════════════════════════════════════════════
+   1) منطق خالص (بلا DOM): الاحتساب، التعادل، التحليل، التصدير
+   ═══════════════════════════════════════════════════════════ */
+const toArr = v => {
+  if (v == null) return [];
+  if (Array.isArray(v)) return v.filter(x => x != null);
+  if (typeof v === 'object') return Object.keys(v).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(k => v[k]);
+  return [];
+};
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const fmt = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d) : '—';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+// عشوائية نزيهة بلا انحياز (crypto.getRandomValues)
+function randInt(n) {
+  const a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+  let x;
+  do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim);
+  return x % n;
+}
+function randId(len = 8) {
+  const al = 'abcdefghijkmnpqrstuvwxyz23456789';
+  let o = '';
+  for (let i = 0; i < len; i++) o += al[randInt(al.length)];
+  return o;
+}
+// تحويل ثابت لقيمة إلى نص (مفاتيح مرتبة) لمقارنة نسخ البيانات
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+
+/* ── الإعدادات الافتراضية والتطبيع ── */
+const DEF = {
+  title: 'حفل ختام دورة الذكاء الاصطناعي',
+  subtitle: 'نحتفي بمشاريع المتدربين',
+  timerSeconds: 180,
+  criteria: ['الفكرة', 'التنفيذ', 'العرض'],
+};
+function normCfg(s) {
+  s = s || {};
+  const crit = toArr(s.criteria).map(x => String(x).trim()).filter(Boolean);
+  const sc = s.scoring || {};
+  const mode = ['judges', 'audience', 'mix'].includes(sc.mode) ? sc.mode : 'mix';
+  const pct = (sc.judgesPct != null && Number.isFinite(+sc.judgesPct)) ? clamp(+sc.judgesPct, 0, 100) : 70;
+  return {
+    title: s.title || DEF.title,
+    subtitle: s.subtitle != null ? s.subtitle : DEF.subtitle,
+    logo: s.logo || '',
+    logoSize: clamp(+s.logoSize || 90, 40, 220),
+    timerSeconds: clamp(+s.timerSeconds || DEF.timerSeconds, 5, 5999),
+    criteria: crit.length ? crit : DEF.criteria,
+    judges: toArr(s.judges).filter(j => j && j.id),
+    scoring: { mode, judgesPct: pct },
+    tieMode: ['shared', 'wheel', 'runoff'].includes(s.tieMode) ? s.tieMode : 'wheel',
+    drawStyle: s.drawStyle === 'wheel' ? 'wheel' : 'reel',
+    showScores: s.showScores !== false,
+    showVoters: !!s.showVoters,
+    sound: s.sound !== false,
+  };
+}
+function normState(s) {
+  s = s || {};
+  return {
+    phase: s.phase || 'idle',
+    currentId: s.currentId || null,
+    drawn: toArr(s.drawn),
+    votingOpen: !!s.votingOpen,
+    judgingOpen: !!s.judgingOpen,
+    timer: s.timer || null,
+    spin: s.spin || null,
+    reveal: +s.reveal || 0,
+    publicAll: !!s.publicAll,
+    runoff: s.runoff || null,
+    ties: s.tieResolutions || {},
+  };
+}
+// القرعة تُحسم لحظة الضغط؛ والشاشات تعرض الدوران ثم النتيجة بحسب وقت الخادم
+const SPIN_GRACE = 600;
+function spinEnd(sp) { return ((sp && sp.startedAt) || 0) + ((sp && sp.duration) || 0); }
+function spinActive(s, now) { return !!(s && s.spin && now < spinEnd(s.spin) + SPIN_GRACE); }
+function studentsFrom(obj) {
+  return Object.entries(obj || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+
+/* ── المؤقت ── */
+function timerMs(t, defSec, now) {
+  if (!t) return defSec * 1000;
+  if (t.running) return Math.max(0, (t.endsAt || 0) - now);
+  return Math.max(0, t.remaining != null ? t.remaining : (t.total || defSec) * 1000);
+}
+function fmtClock(ms) {
+  const s = Math.ceil(ms / 1000), m = Math.floor(s / 60), r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+/* ── الاحتساب ── */
+// scores: {jid:{sid:{total}}}   votes: {sid:{uid:stars}}
+function scoreRow(st, scores, votes, c) {
+  const totals = [];
+  for (const jid of Object.keys(scores || {})) {
+    const e = scores[jid] && scores[jid][st.id];
+    if (e && Number.isFinite(+e.total)) totals.push({ jid, total: +e.total });
+  }
+  const jAvg = totals.length ? totals.reduce((a, b) => a + b.total, 0) / totals.length : 0;
+  const judge = jAvg / 10 * 100;
+  const vs = Object.values((votes || {})[st.id] || {}).map(Number).filter(Number.isFinite);
+  const avgStars = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0;
+  const audience = avgStars / 5 * 100;
+  const p = c.scoring.judgesPct / 100, mode = c.scoring.mode;
+  const final = mode === 'judges' ? judge : mode === 'audience' ? audience : judge * p + audience * (1 - p);
+  return { id: st.id, name: st.name, project: st.project || '', judge, judgeCount: totals.length, judgeTotals: totals, audience, avgStars, voters: vs.length, final };
+}
+// ترتيب تنازلي: النتيجة النهائية ← التحكيم ← الجمهور ← عدد المصوّتين (مقارنة بالقيمة الكاملة)
+function cmpRows(a, b) {
+  for (const k of ['final', 'judge', 'audience', 'voters']) {
+    const d = b[k] - a[k];
+    if (Math.abs(d) > 1e-9) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+function computeRanking(c, s, sts, scores, votes) {
+  const byId = {};
+  sts.forEach(x => { byId[x.id] = x; });
+  const rows = s.drawn.filter(id => byId[id]).map(id => scoreRow(byId[id], scores, votes, c)).sort(cmpRows);
+  const groups = [];
+  let i = 0;
+  while (i < rows.length) {
+    let j = i + 1;
+    while (j < rows.length && cmpRows(rows[i], rows[j]) === 0) j++;
+    groups.push({ start: i, rows: rows.slice(i, j) });
+    i = j;
+  }
+  const ranking = [], unresolved = [], resolved = [];
+  for (const g of groups) {
+    const m = g.rows, st = g.start;
+    if (m.length === 1) { ranking.push({ ...m[0], rank: st + 1, shared: false }); continue; }
+    const key = m.map(x => x.id).sort().join('_');
+    const res = s.ties[key];
+    if (res && res.done) {
+      if (res.type === 'shared') {
+        m.forEach(x => ranking.push({ ...x, rank: st + 1, shared: true }));
+      } else {
+        const order = toArr(res.order).map(id => m.find(x => x.id === id)).filter(Boolean);
+        m.forEach(x => { if (!order.includes(x)) order.push(x); });
+        order.forEach((x, k) => ranking.push({ ...x, rank: st + 1 + k, shared: false }));
+      }
+      if (st <= 2) resolved.push({ key, start: st, rows: m, type: res.type });
+    } else {
+      // التعادل يهم فقط إن مسّ مراكز المنصة (1..3)
+      if (st <= 2) unresolved.push({ key, start: st, rows: m, partial: res && res.order ? toArr(res.order) : [] });
+      m.forEach(x => ranking.push({ ...x, rank: st + 1, shared: true, tied: true }));
+    }
+  }
+  return { rows, groups, ranking, unresolved, resolved };
+}
+function publicRanking(ranking) {
+  return ranking.filter(r => r.rank <= 3).map(r => ({
+    rank: r.rank, id: r.id, name: r.name, project: r.project || '',
+    final: +r.final.toFixed(2), judge: +r.judge.toFixed(2), audience: +r.audience.toFixed(2),
+    voters: r.voters, shared: !!r.shared,
+  }));
+}
+function revealOrderOf(rk) { return [3, 2, 1].filter(r => rk.some(x => x.rank === r)); }
+
+/* ── تحليل لصق القائمة ── */
+const BIO_MAX = 300;
+function safeUrl(u) {
+  u = String(u || '').trim();
+  if (!/^https?:\/\/[^\s<>"']+$/i.test(u) || u.length > 500) return '';
+  try { return new URL(u).href; } catch (e) { return ''; }
+}
+function parseStudents(text) {
+  const clean = t => String(t || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  String(text || '').split(/\r?\n/).forEach((raw, i) => {
+    if (!raw.trim()) return;
+    const sep = raw.includes('|') ? '|' : (raw.includes('\t') ? '\t' : null);
+    const parts = sep ? raw.split(sep).map(clean) : [clean(raw)];
+    const [name, project, ...rest] = parts;
+    const errors = [];
+    if (!name) errors.push('الاسم فارغ');
+    if (!project) errors.push('عنوان المشروع مفقود');
+    const linkPart = rest.find(x => /^https?:\/\//i.test(x));
+    const bio = clean(rest.filter(x => x !== linkPart).join(' | '));
+    if (bio.length > BIO_MAX) errors.push(`الوصف ${bio.length} حرفاً (الحد ${BIO_MAX})`);
+    if (linkPart && !safeUrl(linkPart)) errors.push('الرابط غير صالح');
+    out.push({ line: i + 1, name: name || '', project: project || '', bio, link: linkPart && safeUrl(linkPart) || '', errors, warn: '' });
+  });
+  const seen = {};
+  out.forEach(r => { if (r.name) (seen[r.name] = seen[r.name] || []).push(r); });
+  Object.values(seen).forEach(a => { if (a.length > 1) a.forEach(r => { r.warn = 'اسم مكرر'; }); });
+  return out;
+}
+
+/* ── تحليل إعدادات Firebase المنسوخة ── */
+function parseFbConfig(text) {
+  text = String(text || '').trim();
+  let o = null;
+  try { o = JSON.parse(text); } catch (e) { /* قد تكون صيغة JavaScript */ }
+  if (!o || typeof o !== 'object') {
+    o = {};
+    ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'].forEach(k => {
+      const m = text.match(new RegExp('["\']?' + k + '["\']?\\s*:\\s*["\']([^"\']+)["\']'));
+      if (m) o[k] = m[1];
+    });
+  }
+  const missing = ['apiKey', 'databaseURL', 'projectId'].filter(k => !o[k]);
+  return { cfg: o, missing };
+}
+
+/* ── تحليل إعدادات Supabase (رابط المشروع + المفتاح العام فقط) ── */
+function parseSbConfig(text) {
+  text = String(text || '').trim();
+  let url = '', key = '', o = null;
+  try { o = JSON.parse(text); } catch (e) { /* نص حر */ }
+  if (o && typeof o === 'object') { url = o.url || o.supabaseUrl || ''; key = o.key || o.anonKey || o.publishableKey || ''; }
+  if (!url) { const m = text.match(/https?:\/\/[A-Za-z0-9.-]+\.supabase\.(?:co|in)/i); if (m) url = m[0]; }
+  if (!key) { const m = text.match(/sb_(?:publishable|secret)_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/); if (m) key = m[0]; }
+  url = String(url).trim().replace(/\/+$/, ''); key = String(key).trim();
+  const missing = [], bad = [];
+  if (!/^https:\/\/[A-Za-z0-9.-]+$/.test(url)) missing.push('رابط المشروع (Project URL)');
+  if (!key) missing.push('المفتاح العام (publishable / anon)');
+  // حماية: ارفض المفتاح السري (service_role) لأنه يتجاوز كل قواعد الأمان
+  if (/^sb_secret_/.test(key)) bad.push('هذا مفتاح سري (secret) — استخدم المفتاح العام فقط');
+  else if (key.startsWith('eyJ')) {
+    try { const pl = JSON.parse(atob(key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); if (pl.role === 'service_role') bad.push('هذا مفتاح service_role السري — استخدم anon/publishable فقط'); } catch (e) { /* تجاهل */ }
+  }
+  return { cfg: { url, key }, missing, bad };
+}
+
+/* ── تصدير CSV ── */
+function csvCell(v) {
+  let s = String(v == null ? '' : v);
+  if (/^[=+\-@]/.test(s)) s = "'" + s; // حماية من حقن الصيغ في Excel
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function buildCSV(ranking, judges) {
+  const head = ['المركز', 'الاسم', 'المشروع', 'تقييم المحكّمين (من 100)', 'عدد المحكّمين', 'متوسط نجوم الجمهور (من 5)', 'درجة الجمهور (من 100)', 'عدد المصوّتين', 'النتيجة النهائية', ...judges.map(j => 'تقييم ' + j.name + ' (من 10)')];
+  const lines = [head.map(csvCell).join(',')];
+  ranking.forEach(r => {
+    const per = judges.map(j => { const t = (r.judgeTotals || []).find(x => x.jid === j.id); return t ? t.total.toFixed(2) : ''; });
+    lines.push([r.rank + (r.shared ? ' (مشترك)' : ''), r.name, r.project, r.judge.toFixed(2), r.judgeCount, r.avgStars.toFixed(2), r.audience.toFixed(2), r.voters, r.final.toFixed(2), ...per].map(csvCell).join(','));
+  });
+  return '\ufeff' + lines.join('\r\n');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2) أدوات الواجهة
+   ═══════════════════════════════════════════════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// تحديث عنصر فقط إذا تغيّر محتواه (يحفظ حالة الحقول داخله)
+const setHTML = (el, html) => { if (el && el._h !== html) { el.innerHTML = html; el._h = html; } };
+
+function toast(msg, type = '', long = false) {
+  const root = $('#toast-root');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(() => el.classList.add('show'), 10);
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, long ? 7000 : 3200);
+}
+function modal({ title, body = '', ok = 'تأكيد', cancel = 'إلغاء', danger = false, typed = null }) {
+  return new Promise(res => {
+    const root = $('#modal-root');
+    root.innerHTML = `<div class="modal-back"><div class="card modal">
+      <h3 class="h3">${esc(title)}</h3>
+      <div class="text-mut" style="line-height:1.8">${body}</div>
+      ${typed ? `<input class="inp" id="mdl-in" style="margin-top:.8rem" placeholder="اكتب: ${esc(typed)}" autocomplete="off">` : ''}
+      <div class="flex gap-2 mt-4 justify-end" style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem">
+        <button class="btn" id="mdl-c">${esc(cancel)}</button>
+        <button class="btn ${danger ? 'btn-bad' : 'btn-pri'}" id="mdl-o" ${typed ? 'disabled' : ''}>${esc(ok)}</button>
+      </div></div></div>`;
+    const done = v => { root.innerHTML = ''; res(v); };
+    $('#mdl-c').onclick = () => done(false);
+    $('#mdl-o').onclick = () => done(true);
+    const inp = $('#mdl-in');
+    if (inp) { inp.oninput = () => { $('#mdl-o').disabled = inp.value.trim() !== typed; }; inp.focus(); }
+  });
+}
+function errText(e) {
+  const code = e && (e.code || '');
+  if (code === 'ALREADY_VOTED') return 'سبق أن سجّلت تقييمك لهذا المشروع';
+  if (code === 'JUDGE_LOCKED') return 'محاولات خاطئة كثيرة — انتظر 5 دقائق ثم أعد المحاولة';
+  if (code === 'BUSY' || code === 'auth/too-many-requests') return 'الشبكة مزدحمة حالياً — أعد المحاولة بعد لحظات';
+  if (code === 'INVALID_VALUE') return 'قيمة غير صالحة';
+  if (/PERMISSION_DENIED/i.test(code) || /permission[_ ]denied/i.test((e && e.message) || '')) return 'لا توجد صلاحية — تأكد من تسجيل الدخول كمشرف، أو أن التصويت مفتوح، أو من قواعد الأمان';
+  if (code) return 'خطأ: ' + code;
+  return (e && e.message) || 'حدث خطأ غير متوقع';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3) طبقة البيانات (Data Layer): Firebase أو محلي (تجريبي)
+   واجهة موحّدة: sub / get / set / update / remove / auth
+   ═══════════════════════════════════════════════════════════ */
+const PATHS = {
+  settings: 'ceremony/settings', students: 'ceremony/students', state: 'ceremony/state',
+  votes: 'ceremony/votes', scores: 'ceremony/judgeScores', pins: 'ceremony/judgePins',
+  pub: 'ceremony/public', live: 'ceremony/live', runoffVotes: 'ceremony/runoffVotes',
+};
+let DB = null, FB_CFG = null, SB_CFG = null, bootError = null, lastDbErr = 0;
+
+function reportDbError(path, e) {
+  console.error('DB error', path, e);
+  if (Date.now() - lastDbErr < 4000) return;
+  lastDbErr = Date.now();
+  toast('تعذّر قراءة البيانات: ' + errText(e), 'bad', true);
+}
+
+/* ── وضع محلي: localStorage (يتزامن بين تبويبات نفس المتصفح فقط) ── */
+function makeLocalDB() {
+  const KEY = 'gala_local_db_v1';
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
+  const subs = new Set(), authSubs = new Set();
+  const seg = p => p.split('/').filter(Boolean);
+  const getAt = p => { let n = data; for (const k of seg(p)) { if (n == null || typeof n !== 'object') return null; n = n[k]; } return n === undefined ? null : n; };
+  const clean = o => { for (const k of Object.keys(o)) { const v = o[k]; if (v && typeof v === 'object') { clean(v); if (!Object.keys(v).length) delete o[k]; } } };
+  const setAt = (p, v) => {
+    const ks = seg(p); let n = data;
+    for (let i = 0; i < ks.length - 1; i++) { if (n[ks[i]] == null || typeof n[ks[i]] !== 'object') n[ks[i]] = {}; n = n[ks[i]]; }
+    const last = ks[ks.length - 1];
+    if (v == null) delete n[last]; else n[last] = JSON.parse(JSON.stringify(v));
+  };
+  const notify = () => subs.forEach(s => { const v = getAt(s.path), j = JSON.stringify(v); if (j !== s.last) { s.last = j; s.cb(v == null ? null : JSON.parse(j)); } });
+  const commit = () => { clean(data); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* ممتلئ */ } notify(); };
+  addEventListener('storage', e => { if (e.key === KEY) { try { data = JSON.parse(e.newValue) || {}; } catch (er) { data = {}; } notify(); } });
+
+  const uidKey = 'gala_local_uid';
+  let uid = localStorage.getItem(uidKey);
+  if (!uid) { uid = 'L' + Math.random().toString(36).slice(2, 10); localStorage.setItem(uidKey, uid); }
+  let admin = sessionStorage.getItem('gala_local_admin') === '1';
+  const user = () => ({ uid, email: admin ? 'admin@local' : null, anon: !admin });
+
+  return {
+    mode: 'local',
+    get uid() { return uid; },
+    serverNow: () => Date.now(),
+    sub(path, cb) {
+      const s = { path, cb, last: undefined };
+      subs.add(s);
+      queueMicrotask(() => { if (!subs.has(s)) return; const v = getAt(path); s.last = JSON.stringify(v); cb(v == null ? null : JSON.parse(s.last)); });
+      return () => subs.delete(s);
+    },
+    async get(path) { const v = getAt(path); return v == null ? null : JSON.parse(JSON.stringify(v)); },
+    async set(path, v) { setAt(path, v); commit(); },
+    async update(path, obj) { Object.keys(obj).forEach(k => setAt(path + '/' + k, obj[k])); commit(); },
+    async remove(path) { setAt(path, null); commit(); },
+    onAuth(cb) { authSubs.add(cb); queueMicrotask(() => cb(user())); return () => authSubs.delete(cb); },
+    async ensureAnon() { return user(); },
+    async adminLogin() { admin = true; sessionStorage.setItem('gala_local_admin', '1'); authSubs.forEach(f => f(user())); },
+    async adminLogout() { admin = false; sessionStorage.removeItem('gala_local_admin'); authSubs.forEach(f => f(user())); },
+    async judgeLogin(jid, pin) {
+      const real = getAt('ceremony/judgePins/' + jid);
+      if (real != null && String(real) === String(pin)) { setAt('ceremony/judgeLogins/' + jid + '/' + uid, String(pin)); commit(); return true; }
+      return false;
+    },
+    newDevice() { localStorage.removeItem(uidKey); },
+    onConn(cb) { queueMicrotask(() => cb(true)); return () => { }; },
+  };
+}
+
+/* ── Firebase (Realtime Database + Authentication) ── */
+async function makeFirebaseDB(config) {
+  const B = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const [A, Au, D] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-database.js')]);
+  const app = A.initializeApp(config), auth = Au.getAuth(app), db = D.getDatabase(app);
+  let offset = 0, user = null, anonP = null, readyRes;
+  const ready = new Promise(r => { readyRes = r; });
+  const authSubs = new Set();
+  const mapUser = u => u ? { uid: u.uid, email: u.email, anon: u.isAnonymous } : null;
+  Au.onAuthStateChanged(auth, u => { user = mapUser(u); readyRes(); authSubs.forEach(f => f(user)); });
+  D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { offset = s.val() || 0; });
+  const R = p => D.ref(db, p);
+  const J = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
+  const api = {
+    mode: 'firebase',
+    get uid() { return user ? user.uid : null; },
+    serverNow: () => Date.now() + offset,
+    sub(path, cb) { return D.onValue(R(path), s => cb(s.val()), e => reportDbError(path, e)); },
+    async get(path) { return (await D.get(R(path))).val(); },
+    set: (p, v) => D.set(R(p), J(v)),
+    update: (p, o) => D.update(R(p), Object.fromEntries(Object.entries(o).map(([k, v]) => [k, J(v)]))),
+    remove: p => D.remove(R(p)),
+    onAuth(cb) { authSubs.add(cb); ready.then(() => cb(user)); return () => authSubs.delete(cb); },
+    async ensureAnon() {
+      await ready;
+      if (user) return user;
+      if (!anonP) anonP = Au.signInAnonymously(auth).finally(() => { anonP = null; });
+      await anonP;
+      user = mapUser(auth.currentUser);
+      return user;
+    },
+    async adminLogin(email, pw) { await Au.signInWithEmailAndPassword(auth, email, pw); },
+    async adminLogout() { await Au.signOut(auth); },
+    async judgeLogin(jid, pin) {
+      await api.ensureAnon();
+      try { await D.set(R(`ceremony/judgeLogins/${jid}/${user.uid}`), String(pin)); return true; } catch (e) { return false; }
+    },
+    onConn(cb) { return D.onValue(R('.info/connected'), s => cb(!!s.val())); },
+  };
+  return api;
+}
+
+/* ── Supabase (Postgres + Realtime + Auth) ── */
+async function makeSupabaseDB(config) {
+  const M = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+  const sb = M.createClient(config.url, config.key, {
+    auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gala-sb-auth' },
+    realtime: { params: { eventsPerSecond: 20 } },
+  });
+  const DOCS = ['settings', 'students', 'state', 'public', 'live'];
+  // جداول القوائم: شجرة بنفس شكل Firebase  {مفتاح1:{مفتاح2:قيمة}}
+  const TBL = {
+    votes: { t: 'votes', cols: 'sid,uid,stars', keys: ['sid', 'uid'], val: r => r.stars },
+    runoffVotes: { t: 'runoff_votes', cols: 'key,uid,cand', keys: ['key', 'uid'], val: r => r.cand },
+    judgePins: { t: 'judge_pins', cols: 'jid,pin', keys: ['jid'], val: r => r.pin },
+    judgeScores: { t: 'judge_scores', cols: 'jid,sid,data', keys: ['jid', 'sid'], val: r => r.data },
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const parts = p => { const k = String(p).split('/').filter(Boolean); if (k[0] === 'ceremony') k.shift(); return k; };
+  const walk = (o, ks) => { let n = o; for (const k of ks) { if (n == null || typeof n !== 'object') return null; n = n[k]; } return n === undefined ? null : n; };
+  const mapErr = e => {
+    if (!e) return e;
+    const msg = e.message || '', c = e.code || '';
+    let code = c || 'ERROR';
+    if (c === '42501') code = 'PERMISSION_DENIED';
+    else if (c === '23505') code = 'ALREADY_VOTED';
+    else if (c === 'P0001' && /judge_locked/.test(msg)) code = 'JUDGE_LOCKED';
+    else if (c === '23514' || (c === 'P0001' && /invalid/i.test(msg))) code = 'INVALID_VALUE';
+    else if (e.status === 429 || /rate.?limit/i.test(c + msg)) code = 'BUSY';
+    return Object.assign(new Error(msg), { code, raw: e });
+  };
+  const ok = r => { if (r.error) throw mapErr(r.error); return r.data; };
+  const rpc = (fn, args) => sb.rpc(fn, args).then(ok);
+
+  let user = null, offset = 0, anonP = null, readyRes;
+  const ready = new Promise(r => { readyRes = r; });
+  const authSubs = new Set();
+  const mapUser = u => u ? { uid: u.id, email: u.email || null, anon: !!u.is_anonymous } : null;
+  const syncClock = async () => {
+    if (!user) return;
+    try { const t0 = Date.now(); const { data, error } = await sb.rpc('server_now'); const t1 = Date.now(); if (!error && data != null) offset = Number(data) - (t0 + t1) / 2; } catch (e) { /* تجاهل */ }
+  };
+  sb.auth.onAuthStateChange((_ev, session) => {
+    user = mapUser(session && session.user);
+    readyRes();
+    authSubs.forEach(f => f(user));
+    setTimeout(syncClock, 0);
+  });
+  sb.auth.getSession().then(({ data }) => { if (!user) user = mapUser(data.session && data.session.user); readyRes(); setTimeout(syncClock, 0); }).catch(() => readyRes());
+  setInterval(syncClock, 60000);
+
+  // تحميل جدول كامل مع تقسيم الصفحات (حد PostgREST الافتراضي 1000 صف)
+  const loadTable = async spec => {
+    const rows = []; let from = 0;
+    for (;;) {
+      let q = sb.from(spec.t).select(spec.cols);
+      spec.keys.forEach(k => { q = q.order(k); });
+      const d = ok(await q.range(from, from + 999));
+      rows.push(...d);
+      if (d.length < 1000) break;
+      from += 1000;
+    }
+    const tree = {};
+    rows.forEach(r => {
+      let n = tree;
+      spec.keys.forEach((k, i) => { if (i === spec.keys.length - 1) n[r[k]] = spec.val(r); else n = (n[r[k]] = n[r[k]] || {}); });
+    });
+    return Object.keys(tree).length ? tree : null;
+  };
+  const loadDoc = async id => {
+    const d = ok(await sb.from('docs').select('data').eq('id', id).maybeSingle());
+    const v = d && d.data;
+    return v && typeof v === 'object' && Object.keys(v).length ? v : null;
+  };
+  let chN = 0;
+  const api = {
+    mode: 'supabase',
+    get uid() { return user ? user.uid : null; },
+    serverNow: () => Date.now() + offset,
+    sub(path, cb) {
+      const ks = parts(path), head = ks[0], rest = ks.slice(1);
+      let last, dead = false, seq = 0, timer = null;
+      const emit = v => { if (dead) return; const j = JSON.stringify(v === undefined ? null : v); if (j === last) return; last = j; cb(v === undefined ? null : JSON.parse(j)); };
+      let fetcher, filter;
+      if (DOCS.includes(head)) {
+        fetcher = async () => walk(await loadDoc(head), rest);
+        filter = { table: 'docs', filter: 'id=eq.' + head };
+      } else if (TBL[head]) {
+        fetcher = async () => walk(await loadTable(TBL[head]), rest);
+        filter = { table: TBL[head].t };
+      } else { reportDbError(path, new Error('مسار غير مدعوم: ' + path)); return () => { }; }
+      const refresh = async () => {
+        const my = seq;
+        try { const v = await fetcher(); if (my === seq) emit(v); } catch (e) { reportDbError(path, e); }
+      };
+      const later = () => { clearTimeout(timer); timer = setTimeout(refresh, DOCS.includes(head) ? 0 : 350); };
+      refresh();
+      const ch = sb.channel('s' + (++chN) + '-' + head)
+        .on('postgres_changes', Object.assign({ event: '*', schema: 'public' }, filter), p => {
+          seq++;
+          if (DOCS.includes(head)) emit(walk(p.eventType === 'DELETE' ? null : p.new && p.new.data, rest) || null);
+          else later();
+        })
+        .subscribe(st => { if (st === 'SUBSCRIBED') refresh(); });
+      const poll = setInterval(refresh, DOCS.includes(head) ? 30000 : 20000);
+      return () => { dead = true; clearInterval(poll); clearTimeout(timer); sb.removeChannel(ch); };
+    },
+    async get(path) {
+      const ks = parts(path), [h, a, b] = ks;
+      if (DOCS.includes(h)) return walk(await loadDoc(h), ks.slice(1));
+      if (h === 'votes' && b) { const d = ok(await sb.from('votes').select('stars').eq('sid', a).eq('uid', b).maybeSingle()); return d ? d.stars : null; }
+      if (h === 'runoffVotes' && b) { const d = ok(await sb.from('runoff_votes').select('cand').eq('key', a).eq('uid', b).maybeSingle()); return d ? d.cand : null; }
+      if (h === 'judgeScores' && a && !b) {
+        const d = ok(await sb.from('judge_scores').select('sid,data').eq('jid', a));
+        return d.length ? Object.fromEntries(d.map(r => [r.sid, r.data])) : null;
+      }
+      if (h === 'judgeLogins' && b) { const d = ok(await sb.from('judge_logins').select('uid').eq('jid', a).eq('uid', b).maybeSingle()); return d ? true : null; }
+      throw new Error('مسار غير مدعوم: ' + path);
+    },
+    async set(path, v) {
+      const ks = parts(path), [h, a, b] = ks;
+      if (v === undefined) v = null;
+      if (DOCS.includes(h)) { await rpc('doc_set', { p_id: h, p_path: ks.slice(1).join('/'), p_value: v }); return; }
+      if (h === 'votes' && b) { ok(await sb.from('votes').insert({ sid: a, stars: v })); return; }
+      if (h === 'runoffVotes' && b) { ok(await sb.from('runoff_votes').insert({ key: a, cand: v })); return; }
+      if (h === 'judgeScores' && b) { await rpc('submit_score', { p_jid: a, p_sid: b, p_data: v }); return; }
+      if (h === 'judgePins' && a) { ok(await sb.from('judge_pins').upsert({ jid: a, pin: String(v) })); return; }
+      throw new Error('كتابة غير مدعومة: ' + path);
+    },
+    async update(path, obj) {
+      const ks = parts(path), h = ks[0], pre = ks.slice(1).join('/');
+      if (!DOCS.includes(h)) throw new Error('تحديث غير مدعوم: ' + path);
+      const patch = {};
+      Object.entries(obj).forEach(([k, v]) => { patch[pre ? pre + '/' + k : k] = v === undefined ? null : v; });
+      await rpc('doc_patch', { p_id: h, p_patch: patch });
+    },
+    async remove(path) {
+      const ks = parts(path), [h, a, b] = ks;
+      if (DOCS.includes(h)) { await rpc('doc_set', { p_id: h, p_path: ks.slice(1).join('/'), p_value: null }); return; }
+      const del = (t, eqs, anyCol) => { let q = sb.from(t).delete(); const e = Object.entries(eqs); if (!e.length) q = q.neq(anyCol, ''); e.forEach(([k, val]) => { q = q.eq(k, val); }); return q.then(ok); };
+      if (h === 'votes') return del('votes', a ? { sid: a } : {}, 'sid');
+      if (h === 'runoffVotes') return del('runoff_votes', a ? { key: a } : {}, 'key');
+      if (h === 'judgeScores') return del('judge_scores', Object.assign(a ? { jid: a } : {}, b ? { sid: b } : {}), 'jid');
+      if (h === 'judgePins') return del('judge_pins', a ? { jid: a } : {}, 'jid');
+      if (h === 'judgeLogins') return del('judge_logins', a ? { jid: a } : {}, 'jid');
+      throw new Error('حذف غير مدعوم: ' + path);
+    },
+    onAuth(cb) { authSubs.add(cb); ready.then(() => cb(user)); return () => authSubs.delete(cb); },
+    async ensureAnon() {
+      await ready;
+      if (user) return user;
+      if (!anonP) anonP = (async () => {
+        // حد إنشاء الحسابات المجهولة لكل IP (شبكة القاعة واحدة): نعيد المحاولة بتأخير عشوائي
+        for (let i = 0; i < 8; i++) {
+          const { data, error } = await sb.auth.signInAnonymously();
+          if (!error) { user = mapUser(data.user); return user; }
+          const e = mapErr(error);
+          if (e.code !== 'BUSY') throw e;
+          await sleep(1500 + Math.random() * 3000 * (i + 1));
+        }
+        throw Object.assign(new Error('busy'), { code: 'BUSY' });
+      })().finally(() => { anonP = null; });
+      return anonP;
+    },
+    async adminLogin(email, pw) {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) {
+        // فشل الاتصال (رابط خاطئ/لا إنترنت) ليس خطأ في كلمة المرور
+        if (error.name === 'AuthRetryableFetchError' || !error.status) throw Object.assign(new Error(error.message), { code: 'NETWORK' });
+        throw Object.assign(new Error(error.message), { code: error.code || 'invalid_credentials' });
+      }
+    },
+    async adminLogout() { await sb.auth.signOut(); },
+    async judgeLogin(jid, pin) {
+      await api.ensureAnon();
+      return !!(await rpc('judge_login', { p_jid: jid, p_pin: String(pin) }));
+    },
+    onConn(cb) {
+      const ch = sb.channel('conn-' + (++chN)).subscribe(st => { if (st === 'SUBSCRIBED') cb(true); else if (st === 'CLOSED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') cb(false); });
+      return () => sb.removeChannel(ch);
+    },
+  };
+  return api;
+}
+
+/* ── المخزن المشترك + الاشتراكات ── */
+const S = { settings: null, students: null, state: null, votes: null, scores: null, pins: null, pub: null, live: null, runoffVotes: null };
+const cfg = () => normCfg(S.settings);
+const stt = () => normState(S.state);
+const studentsList = () => studentsFrom(S.students);
+const nameOf = id => { const x = studentsList().find(s => s.id === id); return x ? x.name : '؟'; };
+// يشترك في عدة مسارات؛ يستدعي onChange بعد وصول أول قيمة لكل المفاتيح ثم عند كل تغيير
+function watch(keys, onChange) {
+  const un = [], fired = new Set();
+  let ready = false;
+  keys.forEach(k => {
+    un.push(DB.sub(PATHS[k], v => {
+      S[k] = v; fired.add(k);
+      if (!ready && fired.size === keys.length) ready = true;
+      if (ready) onChange(k);
+    }));
+  });
+  return () => un.forEach(u => u && u());
+}
+// منع انطفاء الشاشة (شاشة العرض وجهاز المحكّم)؛ يعيد دالة للتحرير
+function keepAwake() {
+  let lock = null, dead = false;
+  const get = async () => { try { if (!dead && navigator.wakeLock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) { /* غير مدعوم */ } };
+  const vis = () => { if (!lock) get(); };
+  document.addEventListener('visibilitychange', vis); get();
+  return () => { dead = true; document.removeEventListener('visibilitychange', vis); try { lock && lock.release(); } catch (e) { /* تجاهل */ } };
+}
+const embeddedCfg = () => window.GALA_SUPABASE_CONFIG || window.GALA_FIREBASE_CONFIG || null;
+const modeLabel = () => !DB ? 'غير مُعدّ' : DB.mode === 'local' ? 'وضع تجربة محلي' : DB.mode === 'supabase' ? 'متصل بـ Supabase' : 'متصل بـ Firebase';
+function shareLink(role) {
+  const base = location.href.split('#')[0];
+  let q = '';
+  if (DB && DB.mode !== 'local' && !embeddedCfg()) {
+    const p = DB.mode === 'supabase' ? { sb: 1, url: SB_CFG.url, key: SB_CFG.key } : FB_CFG;
+    if (p) q = '?c=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(p)))));
+  }
+  return `${base}#/${role}${q}`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4) QR + الصوت + القصاصات + العجلة
+   ═══════════════════════════════════════════════════════════ */
+function qrSvg(text) {
+  if (typeof qrcode !== 'function') return '';
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(text); qr.make();
+    const n = qr.getModuleCount();
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + 4} ${r + 4}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n + 8} ${n + 8}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="width:100%;height:100%;display:block"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#05080f"/></svg>`;
+  } catch (e) { return ''; }
+}
+
+const Snd = {
+  ctx: null,
+  init() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* لا صوت */ } }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  enabled() { return cfg().sound && localStorage.getItem('gala_mute') !== '1'; },
+  tone(f, dur = .12, type = 'sine', vol = .08, delay = 0) {
+    if (!this.ctx || !this.enabled() || this.ctx.state !== 'running') return;
+    const t = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + dur + .03);
+  },
+  tick() { this.tone(900, .03, 'square', .035); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .28, 'triangle', .09, i * .12)); },
+  end() { [880, 880, 880].forEach((f, i) => this.tone(f, .25, 'square', .06, i * .35)); },
+  reveal() { [392, 523, 659].forEach((f, i) => this.tone(f, .3, 'sawtooth', .05, i * .1)); },
+};
+addEventListener('pointerdown', () => Snd.init());
+
+const FX = (() => {
+  const cv = $('#fx'), ctx = cv.getContext('2d');
+  let P = [], raf = 0, W = 0, H = 0, d = 1;
+  const COLORS = ['#00E5FF', '#7C4DFF', '#FF3DCB', '#FFC857', '#2EE59D', '#ffffff'];
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit = () => { d = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(innerWidth * d); H = cv.height = Math.round(innerHeight * d); };
+  addEventListener('resize', fit); fit();
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    P = P.filter(p => p.life > 0 && p.y < H + 60);
+    for (const p of P) {
+      p.vy += .42 * d; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life / 40);
+      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    }
+    raf = P.length ? requestAnimationFrame(loop) : 0;
+    if (!P.length) ctx.clearRect(0, 0, W, H);
+  }
+  function burst({ x = .5, y = .55, count = 110, angle = -Math.PI / 2, spread = Math.PI * 2, power = 16 } = {}) {
+    if (reduce()) count = Math.round(count * .2);
+    for (let i = 0; i < count; i++) {
+      const a = angle + (Math.random() - .5) * spread, v = power * d * (.4 + Math.random() * .8);
+      P.push({ x: x * W, y: y * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: (6 + Math.random() * 8) * d, h: (4 + Math.random() * 6) * d, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: COLORS[(Math.random() * COLORS.length) | 0], life: 140 + Math.random() * 90 });
+    }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function big() {
+    burst({ x: .15, y: .95, angle: -Math.PI / 3, spread: 1, count: 130, power: 26 });
+    burst({ x: .85, y: .95, angle: -2 * Math.PI / 3, spread: 1, count: 130, power: 26 });
+    setTimeout(() => burst({ x: .5, y: .35, count: 170, power: 20 }), 350);
+    setTimeout(() => burst({ x: .3, y: .5, count: 100 }), 800);
+    setTimeout(() => burst({ x: .7, y: .5, count: 100 }), 1100);
+  }
+  return { burst, big };
+})();
+
+/* ── عجلة القرعة (Canvas) ── */
+function createWheel(canvas) {
+  const ctx = canvas.getContext('2d');
+  const TAU = Math.PI * 2, HUES = [190, 262, 322, 168, 232, 292, 205, 345];
+  let items = [], rot = 0, raf = 0, hi = -1, cNum = '', cLbl = '';
+  const size = () => {
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(2, Math.round(r.width * dpr));
+    if (canvas.width !== w) { canvas.width = w; canvas.height = w; }
+  };
+  const draw = () => {
+    size();
+    const W = canvas.width, cx = W / 2, cy = W / 2, R = W / 2 * .93, n = items.length;
+    ctx.clearRect(0, 0, W, W);
+    ctx.save(); ctx.shadowColor = 'rgba(0,229,255,.6)'; ctx.shadowBlur = W * .03;
+    ctx.beginPath(); ctx.arc(cx, cy, R + W * .008, 0, TAU); ctx.lineWidth = W * .012; ctx.strokeStyle = 'rgba(0,229,255,.85)'; ctx.stroke(); ctx.restore();
+    if (!n) {
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = '#0E1424'; ctx.fill();
+    } else {
+      const seg = TAU / n;
+      for (let i = 0; i < n; i++) {
+        const a0 = rot + i * seg - Math.PI / 2, a1 = a0 + seg;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+        if (i === hi) {
+          const g = ctx.createRadialGradient(cx, cy, R * .2, cx, cy, R);
+          g.addColorStop(0, 'rgba(0,229,255,.95)'); g.addColorStop(1, 'rgba(124,77,255,.95)');
+          ctx.fillStyle = g;
+        } else ctx.fillStyle = `hsl(${HUES[i % HUES.length]} 55% ${i % 2 ? 16 : 21}%)`;
+        ctx.fill(); ctx.lineWidth = Math.max(1, W * .002); ctx.strokeStyle = 'rgba(0,229,255,.28)'; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(a0 + seg / 2);
+        let fs = Math.min(R * .085, seg * R * .62 * .52); fs = Math.max(fs, W * .016);
+        ctx.font = `700 ${fs}px Tajawal, system-ui, sans-serif`;
+        ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = i === hi ? '#04101a' : '#EAF0FF';
+        const maxW = R * .6; let t = items[i].name;
+        if (ctx.measureText(t).width > maxW) { while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); t += '…'; }
+        ctx.fillText(t, R * .93, 0);
+        ctx.restore();
+      }
+    }
+    const hr = R * .25;
+    ctx.beginPath(); ctx.arc(cx, cy, hr, 0, TAU); ctx.fillStyle = '#070A14'; ctx.fill();
+    ctx.lineWidth = W * .006; ctx.strokeStyle = 'rgba(124,77,255,.95)'; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
+    ctx.fillStyle = '#EAF0FF'; ctx.font = `900 ${hr * .9}px Tajawal, system-ui, sans-serif`; ctx.fillText(cNum, cx, cy - hr * .1);
+    ctx.fillStyle = '#8A94B2'; ctx.direction = 'rtl'; ctx.font = `500 ${hr * .3}px Tajawal, system-ui, sans-serif`; ctx.fillText(cLbl, cx, cy + hr * .55);
+    ctx.save(); ctx.shadowColor = 'rgba(255,61,203,.9)'; ctx.shadowBlur = W * .03; ctx.fillStyle = '#FF3DCB';
+    ctx.beginPath(); ctx.moveTo(cx - W * .035, cy - R - W * .02); ctx.lineTo(cx + W * .035, cy - R - W * .02); ctx.lineTo(cx, cy - R + W * .06); ctx.closePath(); ctx.fill(); ctx.restore();
+  };
+  const onResize = () => draw();
+  addEventListener('resize', onResize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  return {
+    setItems(list, num, lbl) { items = list; cNum = num; cLbl = lbl; rot = 0; hi = -1; draw(); },
+    still(idx) { if (idx < 0 || !items.length) { draw(); return; } rot = -(idx + .5) * (TAU / items.length); hi = idx; draw(); },
+    // sp: {id, ids, targetId, startedAt, duration} — الزاوية النهائية تُشتق من معرّف الدوران فتتطابق في كل الشاشات
+    spin(sp, now, onDone, onTick) {
+      const idx = items.findIndex(x => x.id === sp.targetId);
+      if (idx < 0) { draw(); onDone && onDone(-1); return; }
+      const seg = TAU / items.length, h = hashStr(sp.id), turns = 5 + (h % 3), off = .2 + ((h >>> 3) % 60) / 100;
+      const target = turns * TAU - (idx + off) * seg, dur = sp.duration || 7000;
+      let last = -1;
+      cancelAnimationFrame(raf);
+      const step = () => {
+        const t = clamp((now() - sp.startedAt) / dur, 0, 1), e = 1 - Math.pow(1 - t, 4);
+        rot = e * target;
+        const cur = Math.floor((((-rot) % TAU) + TAU) % TAU / seg);
+        if (cur !== last) { if (last !== -1 && onTick && t < 1) onTick(); last = cur; }
+        if (t < 1) { draw(); raf = requestAnimationFrame(step); } else { hi = idx; draw(); onDone && onDone(idx); }
+      };
+      step();
+    },
+    destroy() { cancelAnimationFrame(raf); removeEventListener('resize', onResize); },
+  };
+}
+
+/* ── شريط الأسماء العمودي (الشكل الافتراضي للقرعة) ── */
+function createReel(host) {
+  host.innerHTML = '<div class="reel"><div class="reel-win"></div></div>';
+  const reel = host.firstChild, rows = [];
+  for (let k = 0; k < 7; k++) { const d = document.createElement('div'); d.className = 'reel-row'; reel.appendChild(d); rows.push(d); }
+  let items = [], pos = 0, landed = false, raf = 0;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const draw = () => {
+    const h = (reel.clientHeight / 5) || 80, n = items.length, base = Math.floor(pos) - 2;
+    rows.forEach((el, k) => {
+      const j = base + k;
+      if (!n) { el.textContent = ''; return; }
+      const dist = j - pos, ad = Math.abs(dist);
+      el.textContent = items[mod(j, n)].name;
+      el.style.transform = `translateY(${(2 + dist) * h}px) scale(${1 - Math.min(ad, 2.5) * .1})`;
+      el.style.opacity = String(clamp(1 - ad * .3, .12, 1));
+      el.classList.toggle('hit', landed && ad < .5);
+    });
+  };
+  const onResize = () => draw();
+  addEventListener('resize', onResize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  return {
+    setItems(list) { items = list; pos = 0; landed = false; draw(); },
+    still(idx) { pos = Math.max(0, idx); landed = true; draw(); },
+    // الموضع النهائي يُشتق من معرّف الدوران فيتطابق في كل الشاشات
+    spin(sp, now, onDone, onTick) {
+      const idx = items.findIndex(x => x.id === sp.targetId), n = items.length;
+      if (idx < 0) { draw(); onDone && onDone(-1); return; }
+      const turns = 4 + (hashStr(sp.id) % 3), target = turns * n + idx, dur = sp.duration || 7000;
+      let last = -1;
+      cancelAnimationFrame(raf);
+      const step = () => {
+        const t = clamp((now() - sp.startedAt) / dur, 0, 1), e = 1 - Math.pow(1 - t, 4);
+        pos = e * target;
+        const cur = Math.round(pos);
+        if (cur !== last) { if (last !== -1 && onTick && t < 1) onTick(); last = cur; }
+        if (t < 1) { landed = false; draw(); raf = requestAnimationFrame(step); } else { pos = target; landed = true; draw(); onDone && onDone(idx); }
+      };
+      step();
+    },
+    destroy() { cancelAnimationFrame(raf); removeEventListener('resize', onResize); },
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5) الصفحة الرئيسية + إعداد الاتصال
+   ═══════════════════════════════════════════════════════════ */
+function viewHome(root) {
+  const mode = modeLabel();
+  const card = (href, icon, title, sub) => `<a href="${href}" class="card hover-card" style="display:flex;align-items:center;gap:1rem">
+    <div class="icon-badge">${icon}</div><div><div style="font-weight:800;font-size:1.15rem">${title}</div><div class="text-mut" style="font-size:.85rem">${sub}</div></div></a>`;
+  root.innerHTML = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem">
+    <div style="text-align:center" class="fade-in">
+      <span class="chip">TECH · GALA</span>
+      <h1 class="glow-text" style="font-size:clamp(2rem,6vw,4rem);font-weight:900;margin:.8rem 0 .3rem">حفل ختام الدورة</h1>
+      <p class="text-mut" style="margin:0">اختر الواجهة المناسبة</p>
+    </div>
+    <div style="display:grid;gap:1rem;width:100%;max-width:760px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      ${card('#/admin', '🎛️', 'المشرف', 'تحكم كامل بالقرعة والمؤقت والتكريم')}
+      ${card('#/stage', '🖥️', 'شاشة العرض', 'للبروجكتر: القرعة والمتسابق والمنصة')}
+      ${card('#/judge', '⚖️', 'لجنة التحكيم', 'تقييم المشاريع من 1 إلى 10')}
+      ${card('#/vote', '📱', 'الجمهور', 'صفحة التصويت (تُفتح عادة عبر QR)')}
+    </div>
+    <div class="text-mut" style="font-size:.85rem">${mode} · <a href="#/setup" style="color:var(--c1)">إعدادات الاتصال</a></div>
+  </div>`;
+}
+
+function viewSetup(root) {
+  const embedded = !!embeddedCfg();
+  const stored = localStorage.getItem('gala_sbcfg') || localStorage.getItem('gala_fbcfg') || localStorage.getItem('gala_mode');
+  const cur = modeLabel();
+  const failName = SB_CFG ? 'Supabase' : 'Firebase';
+  root.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:1rem"><div class="card" style="width:100%;max-width:680px;display:grid;gap:1rem">
+    <div><span class="chip">TECH · GALA</span></div>
+    <h1 class="glow-text" style="font-size:2rem;font-weight:900;margin:0">إعداد الاتصال</h1>
+    ${bootError ? `<div class="errbox">تعذّر الاتصال بـ ${failName}: ${esc(bootError.message || bootError)}<br>تأكد من الإنترنت ومن صحة الإعدادات.</div>` : ''}
+    <div>الحالة الحالية: <b>${cur}</b></div>
+    ${embedded ? `<div class="warnbox">إعدادات الاتصال مضمّنة داخل الملف نفسه، وهي المعتمدة. عدّلها من أعلى ملف index.html.</div>` : `
+    <div style="display:flex;gap:.5rem"><button class="btn btn-pri" id="su-t-sb">Supabase</button><button class="btn" id="su-t-fb">Firebase</button></div>
+    <div id="su-sb"><label class="lbl">الصق رابط المشروع (Project URL) والمفتاح العام (publishable / anon) — لا تستخدم المفتاح السري أبداً</label>
+    <textarea id="su-sbcfg" class="inp" dir="ltr" rows="4" placeholder="https://xxxx.supabase.co&#10;sb_publishable_..."></textarea>
+    <div style="margin-top:.6rem"><button class="btn btn-pri" id="su-go-sb">حفظ والاتصال (Supabase)</button></div></div>
+    <div id="su-fb" style="display:none"><label class="lbl">الصق إعدادات Firebase (firebaseConfig) — يجب أن تتضمن databaseURL</label>
+    <textarea id="su-cfg" class="inp" dir="ltr" rows="8" placeholder='{ apiKey: "...", authDomain: "...", databaseURL: "https://xxxx-default-rtdb.firebaseio.com", projectId: "...", appId: "..." }'></textarea>
+    <div style="margin-top:.6rem"><button class="btn btn-pri" id="su-go">حفظ والاتصال (Firebase)</button></div></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn" id="su-local">تجربة محلية بدون خدمة سحابية</button>
+      ${DB ? '<a class="btn" href="#/">الرئيسية</a>' : ''}
+      ${stored ? '<button class="btn btn-bad" id="su-clear">مسح المحفوظ</button>' : ''}
+    </div>`}
+    <p class="text-mut" style="font-size:.85rem;margin:0">الوضع المحلي للتجربة فقط: يتزامن بين تبويبات نفس المتصفح ولا يدعم التصويت من أجهزة مختلفة. التصويت الحقيقي يتطلب Supabase أو Firebase (راجع دليل الإعداد).</p>
+  </div></div>`;
+  const tab = k => { $('#su-sb').style.display = k === 'sb' ? '' : 'none'; $('#su-fb').style.display = k === 'fb' ? '' : 'none'; $('#su-t-sb').className = 'btn' + (k === 'sb' ? ' btn-pri' : ''); $('#su-t-fb').className = 'btn' + (k === 'fb' ? ' btn-pri' : ''); };
+  if ($('#su-t-sb')) { $('#su-t-sb').onclick = () => tab('sb'); $('#su-t-fb').onclick = () => tab('fb'); }
+  const goSb = $('#su-go-sb');
+  if (goSb) goSb.onclick = () => {
+    const { cfg: c, missing, bad } = parseSbConfig($('#su-sbcfg').value);
+    if (bad.length) return toast(bad[0], 'bad', true);
+    if (missing.length) return toast('ينقص: ' + missing.join('، '), 'bad', true);
+    localStorage.setItem('gala_sbcfg', JSON.stringify(c)); localStorage.removeItem('gala_fbcfg'); localStorage.removeItem('gala_mode');
+    location.hash = '#/'; location.reload();
+  };
+  const go = $('#su-go');
+  if (go) go.onclick = () => {
+    const { cfg: c, missing } = parseFbConfig($('#su-cfg').value);
+    if (missing.length) return toast('ينقص: ' + missing.join('، '), 'bad', true);
+    localStorage.setItem('gala_fbcfg', JSON.stringify(c)); localStorage.removeItem('gala_sbcfg'); localStorage.removeItem('gala_mode');
+    location.hash = '#/'; location.reload();
+  };
+  const lc = $('#su-local');
+  if (lc) lc.onclick = () => { localStorage.setItem('gala_mode', 'local'); location.hash = '#/'; location.reload(); };
+  const cl = $('#su-clear');
+  if (cl) cl.onclick = () => { ['gala_fbcfg', 'gala_sbcfg', 'gala_mode'].forEach(k => localStorage.removeItem(k)); location.hash = '#/'; location.reload(); };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6) شاشة العرض (Stage): اليمين القرعة/QR، اليسار المتسابق
+   ═══════════════════════════════════════════════════════════ */
+// واجهة موحّدة للقرعة: شريط أسماء (افتراضي) أو عجلة
+function mkVis(host, style) {
+  if (style === 'wheel') {
+    host.innerHTML = '<canvas id="wheel"></canvas>';
+    const w = createWheel($('#wheel', host));
+    return { set: (it, n, l) => w.setItems(it, n, l), spin: (a, b, c, d) => w.spin(a, b, c, d), still: i => w.still(i), destroy: () => w.destroy() };
+  }
+  const r = createReel(host);
+  return { set: it => r.setItems(it), spin: (a, b, c, d) => r.spin(a, b, c, d), still: i => r.still(i), destroy: () => r.destroy() };
+}
+
+function viewStage(root) {
+  root.innerHTML = `<div class="stage"><div class="orb o1"></div><div class="orb o2"></div>
+    <div id="st-main" class="stage-main"><div class="center-col"><div class="spin"></div></div></div>
+    <div class="stage-tools" id="st-tools"><button class="tool-btn" id="st-snd" title="الصوت"></button><button class="tool-btn" id="st-fs" title="ملء الشاشة">⛶</button></div>
+    <div id="st-conn" class="conn"></div></div>`;
+  const awake = keepAwake();
+  let dead = false, unW = null, unC = null, vis = null, key = '', podSig = '', lastReveal = null, armed = null, ended = null, hideT = 0, revealedId = null;
+  const main = () => $('#st-main');
+
+  const header = (c, sub) => `<div class="st-head glass">${c.logo ? `<img src="${esc(c.logo)}" class="st-logo" style="height:min(${c.logoSize}px,16vh)" alt="">` : ''}<div class="st-txt"><div class="st-title">${esc(c.title)}</div>${sub ? `<div class="st-sub">${esc(sub)}</div>` : ''}</div></div>`;
+  const stageStop = () => { if (vis) { vis.destroy(); vis = null; } };
+  const linkShow = u => { try { const o = new URL(u); return (o.host + o.pathname + o.search).replace(/\/$/, ''); } catch (e) { return u; } };
+  const cardHTML = (st, idx, anim) => {
+    const lk = safeUrl(st.link), q = lk ? qrSvg(lk) : '';
+    return `<div class="who-card glass ${anim ? 'rv' : ''}"><div class="spot-num">${idx}</div><div class="spot-body"><div class="spot-txt"><h2 class="spot-name glow-text">${esc(st.name)}</h2><div class="spot-proj">${esc(st.project)}</div>${st.bio ? `<p class="spot-bio">${esc(st.bio)}</p>` : ''}${lk ? `<div class="spot-link" dir="ltr">🔗 ${esc(linkShow(lk))}</div>` : ''}</div>${q ? `<div class="spot-qr"><div class="qr">${q}</div><small>امسح لفتح المشروع</small></div>` : ''}</div></div>`;
+  };
+  // تصغير خط النبذة تلقائياً حتى تتسع البطاقة مهما كان حجم البيانات
+  const fitCard = () => {
+    const card = $('#who .who-card'); if (!card) return;
+    const maxH = Math.max(260, innerHeight * .5), bio = card.querySelector('.spot-bio'), nm = card.querySelector('.spot-name'), pj = card.querySelector('.spot-proj');
+    const base = (el, d) => el ? parseFloat(getComputedStyle(el).fontSize) || d : 0;
+    let fb = base(bio, 20), fn = base(nm, 60), fp = base(pj, 30), n = 0;
+    while (card.scrollHeight > maxH && n++ < 80) {
+      if (bio && fb > 18) { fb -= 1; bio.style.fontSize = fb + 'px'; }
+      else if (fp > 22) { fp -= 1; pj.style.fontSize = fp + 'px'; }
+      else if (fn > 36) { fn -= 2; nm.style.fontSize = fn + 'px'; }
+      else if (bio && fb > 13) { fb -= 1; bio.style.fontSize = fb + 'px'; }
+      else break;
+    }
+  };
+  const drawnStrip = s => {
+    if (!s.drawn.length) return '';
+    return `<div class="drawn-strip glass"><span class="ds-t">تم سحبهم</span>${s.drawn.map((id, i) => `<span class="ds-c ${id === s.currentId ? 'on' : ''}">${i + 1}. ${esc(nameOf(id))}</span>`).join('')}</div>`;
+  };
+  const phHTML = '<div class="who-card ph glass"><div class="who-q">؟</div><div class="idle-wait">من سيكون المتسابق التالي؟</div></div>';
+
+  const rIdle = c => {
+    main().innerHTML = `<div class="center-col fade-in">${c.logo ? `<img class="idle-logo" src="${esc(c.logo)}" alt="">` : ''}
+      <span class="chip">TECH · GALA</span><h1 class="idle-title glow-text">${esc(c.title)}</h1>
+      <p class="idle-sub">${esc(c.subtitle)}</p><div class="pulse-line"></div><div class="idle-wait">بانتظار بدء الحفل…</div></div>`;
+  };
+
+  // القرعة + المتسابق + المؤقت + QR في تقسيم واحد
+  const timerHTML = () => '<div class="timer-box glass"><div class="timer-lbl" id="st-tlbl">الوقت المتبقي</div><div class="timer" id="st-timer">--:--</div></div>';
+  const rShow = (c, s) => {
+    const sts = studentsList(), byId = Object.fromEntries(sts.map(x => [x.id, x])), now = DB.serverNow();
+    const sp = (s.spin && s.spin.purpose === 'draw' && spinActive(s, now)) ? s.spin : null;
+    const cur = !sp && byId[s.currentId] ? byId[s.currentId] : null;
+    const rem = sts.filter(x => !s.drawn.includes(x.id)), idx = cur ? s.drawn.indexOf(cur.id) + 1 : 0;
+    let items, remCount;
+    if (sp) { items = toArr(sp.ids).map(id => ({ id, name: byId[id] ? byId[id].name : '؟' })); remCount = items.length; }
+    else if (cur) { items = rem.map(x => ({ id: x.id, name: x.name })); remCount = rem.length; }
+    else { items = rem.map(x => ({ id: x.id, name: x.name })); remCount = rem.length; }
+    const qr = s.votingOpen && !sp, link = shareLink('vote'), qsvg = qr ? qrSvg(link) : '';
+    const right = qr
+      ? `<div class="glass vis-panel"><div class="qr-box">${qsvg ? `<div class="qr" style="width:min(100%,340px)">${qsvg}</div>` : '<div class="warnbox" style="margin-bottom:.6rem">تعذّر تحميل مكتبة QR — افتح الرابط أدناه يدوياً</div>'}<div class="qr-t">امسح للتصويت</div>${(link.length <= 90 || !qsvg) ? `<div class="qr-link">${esc(link)}</div>` : ''}</div></div>`
+      : `<div class="glass vis-panel"><div class="vis-cnt"><b id="vis-n">${remCount}</b> متبقٍ</div><div class="vis-host" id="vis-host"></div></div>`;
+    const timer = (cur && ['spotlight', 'voting', 'closed'].includes(s.phase)) ? timerHTML() : (sp ? '<div id="tslot"></div>' : '');
+    const lock = (cur && s.phase === 'closed') ? '<div class="lock-box glass">🔒 أُغلق التقييم لهذا المشروع</div>' : '';
+    const left = `<div class="info-col"><div id="who">${cur ? cardHTML(cur, idx, revealedId !== cur.id) : phHTML}</div>${timer}${lock}<div class="voters" id="st-voters"></div></div>`;
+    main().innerHTML = `${header(c, cur ? `المتسابق ${idx} من ${sts.length}` : 'القرعة')}<div class="show-grid">${right}${left}</div>${drawnStrip(s)}`;
+    if (cur) { revealedId = cur.id; fitCard(); }
+    const host = $('#vis-host');
+    if (!host) return;
+    vis = mkVis(host, c.drawStyle);
+    vis.set(items, String(remCount), 'متبقٍ');
+    if (sp) {
+      const was = now >= spinEnd(sp);
+      vis.spin(sp, () => DB.serverNow(), i => {
+        const t = byId[sp.targetId], w = $('#who');
+        if (i < 0 || !t || !w) return;
+        const n = s.drawn.indexOf(t.id) + 1;
+        revealedId = t.id; w.innerHTML = cardHTML(t, n, !was); fitCard();
+        const sub = $('.st-sub'); if (sub) sub.textContent = `المتسابق ${n} من ${sts.length}`;
+        const ds = $('.drawn-strip'); if (ds) ds.outerHTML = drawnStrip({ ...s, currentId: t.id }) || ''; else { const mm = main(); if (mm) mm.insertAdjacentHTML('beforeend', drawnStrip({ ...s, currentId: t.id })); }
+        const vn = $('#vis-n'); if (vn) vn.textContent = String(Math.max(0, items.length - 1));
+        const ts = $('#tslot'); if (ts) ts.innerHTML = timerHTML();
+        if (!was) { Snd.win(); FX.burst({ x: .3, y: .5, count: 90, power: 18 }); }
+      }, () => Snd.tick());
+    } else if (cur && items.length) vis.still(0);
+  };
+
+  // قرعة حسم التعادل: شاشة كاملة في الوسط
+  const rTie = (c, s) => {
+    const sp = s.spin, byId = Object.fromEntries(studentsList().map(x => [x.id, x]));
+    const items = toArr(sp.ids).map(id => ({ id, name: byId[id] ? byId[id].name : '؟' }));
+    main().innerHTML = `${header(c, 'قرعة حسم التعادل')}<div class="center-col fade-in" style="gap:1.5rem"><div class="glass vis-panel" style="width:min(100%,820px)"><div class="vis-host" id="vis-host"></div></div><div id="wheel-res" class="wheel-res"></div></div>`;
+    vis = mkVis($('#vis-host'), c.drawStyle);
+    vis.set(items, String(items.length), 'متعادلون');
+    const was = DB.serverNow() >= sp.startedAt + sp.duration;
+    vis.spin(sp, () => DB.serverNow(), i => {
+      const el = $('#wheel-res');
+      if (i < 0 || !el) return;
+      el.innerHTML = `<span class="glow-text">🎉 ${esc(byId[sp.targetId] ? byId[sp.targetId].name : '')}</span>`;
+      if (!was) { Snd.win(); FX.burst({ x: .5, y: .5, count: 90, power: 18 }); }
+    }, () => Snd.tick());
+  };
+
+  const rRunoff = (c, s) => {
+    const cand = Object.keys(s.runoff.cand || {}), link = shareLink('vote'), sts = studentsList();
+    main().innerHTML = `${header(c, 'جولة تصويت حسم التعادل')}
+      <div class="runoff fade-in"><div class="runoff-names">${cand.map(id => `<div class="runoff-chip glass">${esc(nameOf(id))}<small>${esc((sts.find(x => x.id === id) || {}).project || '')}</small></div>`).join('')}</div>
+      <div class="qr-box glass"><div class="qr">${qrSvg(link)}</div><div class="qr-t">امسح وصوّت لواحد منهم</div></div></div>`;
+  };
+
+  const renderPodium = (c, s) => {
+    const rk = toArr(S.pub && S.pub.ranking), order = revealOrderOf(rk), shown = order.slice(0, s.reveal);
+    const sig = stable([rk.map(r => r.id + ':' + r.rank), s.reveal, c.showScores, c.title]);
+    if (sig === podSig) return;
+    podSig = sig;
+    const prev = lastReveal, inc = prev != null && s.reveal > prev;
+    const justRank = inc ? order[s.reveal - 1] : null;
+    const col = rank => {
+      const items = rk.filter(r => r.rank === rank), rev = shown.includes(rank) || !items.length;
+      const body = items.length ? items.map(r => `<div class="pod-name">${esc(r.name)}</div><div class="pod-proj">${esc(r.project)}</div>${c.showScores ? `<div class="pod-score">${fmt(r.final, 1)} <small>/ 100</small></div>` : ''}`).join('<div class="pod-sep"></div>') + (items.length > 1 ? '<div class="pod-tag">مركز مشترك</div>' : '') : '';
+      return `<div class="pod-col pod-${rank} ${rev ? 'rev' : ''} ${justRank === rank ? 'new' : ''}"><div class="pod-who">${body}</div><div class="pod-block">${rank}</div></div>`;
+    };
+    main().innerHTML = `${header(c, 'حفل التكريم')}<div class="podium fade-in"><div class="pod-grid">${[2, 1, 3].map(col).join('')}</div></div>`;
+    if (justRank) { Snd.reveal(); if (justRank === 1) { Snd.win(); FX.big(); } else FX.burst({ x: justRank === 2 ? .32 : .68, y: .5, count: 130, power: 20 }); }
+    lastReveal = s.reveal;
+  };
+
+  let endT = 0;
+  const stageMode = s => {
+    if (s.runoff && s.runoff.open) return 'runoff';
+    if (s.spin && s.spin.purpose === 'tie' && DB.serverNow() < spinEnd(s.spin) + 2500) return 'tie';
+    return { idle: 'idle', draw: 'show', spotlight: 'show', voting: 'show', closed: 'show', results: 'podium' }[s.phase] || 'idle';
+  };
+
+  const updateLive = () => {
+    const c = cfg(), s = stt(), t = $('#st-timer');
+    if (t) {
+      const ms = timerMs(s.timer, c.timerSeconds, DB.serverNow()), run = !!(s.timer && s.timer.running), early = !!(s.timer && s.timer.early);
+      const tl = $('#st-tlbl'); if (tl) tl.textContent = early ? '✅ أنهى مبكراً — استغرق' : 'الوقت المتبقي';
+      t.textContent = fmtClock(early ? (s.timer.used || 0) : ms);
+      t.classList.toggle('done', early);
+      t.classList.toggle('warn', !early && ms <= 30000 && (run || ms === 0));
+      t.classList.toggle('end', ms === 0 && run);
+      if (run) { if (ms > 0) armed = s.timer.endsAt; else if (armed === s.timer.endsAt && ended !== armed) { ended = armed; Snd.end(); } }
+    }
+    const v = $('#st-voters');
+    if (v) v.innerHTML = (c.showVoters && s.votingOpen) ? `<span class="dot"></span>${(S.live && S.live.voters) || 0} مشارك في التصويت` : '';
+  };
+
+  const render = () => {
+    if (dead) return;
+    const c = cfg(), s = stt(), mode = stageMode(s);
+    if (mode === 'podium') {
+      if (key !== 'podium') { key = 'podium'; stageStop(); podSig = ''; lastReveal = null; }
+      renderPodium(c, s); return;
+    }
+    const k = [mode, s.phase, s.currentId, s.spin && s.spin.id, s.runoff && s.runoff.key, s.runoff && s.runoff.open, s.votingOpen, c.title, c.subtitle, c.logo.length, c.logoSize, c.drawStyle, s.drawn.length, S.students ? Object.keys(S.students).length : 0].join('|');
+    if (k !== key) {
+      key = k; stageStop();
+      ({ idle: rIdle, show: rShow, tie: rTie, runoff: rRunoff }[mode])(c, s);
+    }
+    clearTimeout(endT);
+    if (mode === 'tie') endT = setTimeout(render, Math.max(80, spinEnd(s.spin) + 2500 - DB.serverNow() + 100));
+    updateLive();
+  };
+
+  /* أدوات الزاوية: كتم + ملء الشاشة (تظهر عند تحريك الفأرة فقط) */
+  const sndBtn = $('#st-snd');
+  const paintSnd = () => { sndBtn.textContent = localStorage.getItem('gala_mute') === '1' ? '🔇' : '🔊'; };
+  paintSnd();
+  sndBtn.onclick = () => { localStorage.setItem('gala_mute', localStorage.getItem('gala_mute') === '1' ? '0' : '1'); paintSnd(); Snd.init(); };
+  $('#st-fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); };
+  const onMove = () => { const t = $('#st-tools'); if (!t) return; t.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => t.classList.remove('show'), 3000); };
+  addEventListener('mousemove', onMove);
+
+  const iv = setInterval(updateLive, 250);
+  DB.ensureAnon().then(() => {
+    if (dead) return;
+    unC = DB.onConn(ok => { const el = $('#st-conn'); if (el) el.textContent = ok ? '' : '⚠ انقطع الاتصال… جارٍ إعادة المحاولة'; });
+    unW = watch(['settings', 'students', 'state', 'pub', 'live'], render);
+  }).catch(e => { main().innerHTML = `<div class="center-col"><div class="errbox">تعذّر الاتصال: ${esc(errText(e))}</div></div>`; });
+
+  return () => { dead = true; awake(); clearInterval(iv); clearTimeout(hideT); clearTimeout(endT); removeEventListener('mousemove', onMove); stageStop(); unW && unW(); unC && unC(); };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7) صفحة الجمهور (تصويت عبر QR، بلا رمز)
+   ═══════════════════════════════════════════════════════════ */
+function pageHead(c) {
+  return `<div class="vp-head">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : ''}<div class="vp-title">${esc(c.title)}</div></div>`;
+}
+
+function viewVote(root) {
+  let dead = false, unW = null, unC = null, pick = 0, offline = false, spT = 0;
+  let vc = { sid: null, val: undefined };   // تصويتي على المشروع الحالي
+  let rc = { key: null, val: undefined };   // تصويتي في جولة الحسم
+  let rpick = null, busy = false, loaded = false;
+  const WORDS = ['', 'ضعيف', 'مقبول', 'جيد', 'جيد جداً', 'ممتاز'];
+  root.innerHTML = `<div class="vp"><div id="vp-body"><div class="spin" style="margin-top:30vh"></div></div></div>`;
+  const body = () => $('#vp-body');
+
+  const sync = () => {
+    const s = stt(), uid = DB.uid;
+    if (s.votingOpen && s.currentId && vc.sid !== s.currentId) {
+      const sid = s.currentId;
+      vc = { sid, val: undefined }; pick = 0;
+      DB.get(`ceremony/votes/${sid}/${uid}`).then(v => { if (vc.sid === sid) { vc.val = v == null ? null : +v; render(); } }).catch(() => { if (vc.sid === sid) { vc.val = null; render(); } });
+    }
+    if (s.runoff && s.runoff.open && rc.key !== s.runoff.key) {
+      const k = s.runoff.key;
+      rc = { key: k, val: undefined }; rpick = null;
+      DB.get(`ceremony/runoffVotes/${k}/${uid}`).then(v => { if (rc.key === k) { rc.val = v == null ? null : v; render(); } }).catch(() => { if (rc.key === k) { rc.val = null; render(); } });
+    }
+  };
+
+  const msgCard = (icon, text, sub = '') => `<div class="card vp-card fade-in"><div style="font-size:3rem">${icon}</div><div class="vp-msg">${text}</div>${sub ? `<div class="text-mut" style="margin-top:.4rem">${sub}</div>` : ''}</div>`;
+
+  const render = () => {
+    if (dead) return;
+    const c = cfg(), s = stt(), sts = studentsList();
+    const cur = sts.find(x => x.id === s.currentId);
+    // أثناء دوران القرعة لا نكشف الاسم للجمهور قبل ظهوره على الشاشة
+    const sa = !!(s.spin && s.spin.purpose === 'draw' && spinActive(s, DB.serverNow()));
+    clearTimeout(spT);
+    if (sa) spT = setTimeout(render, Math.max(80, spinEnd(s.spin) + SPIN_GRACE - DB.serverNow() + 100));
+    let inner = '';
+    if (s.runoff && s.runoff.open) {
+      const cand = Object.keys(s.runoff.cand || {});
+      if (rc.val === undefined) inner = `<div class="spin" style="margin-top:20vh"></div>`;
+      else if (rc.val) inner = msgCard('✅', 'تم تسجيل صوتك في جولة الحسم', 'شكراً لمشاركتك! تابعوا الشاشة.');
+      else inner = `<div class="card vp-card fade-in"><div class="chip">جولة حسم</div><div class="vp-msg" style="margin:.8rem 0">صوّت لمن تراه الأحق</div>
+        ${cand.map(id => `<button class="cand ${rpick === id ? 'on' : ''}" data-cand="${esc(id)}">${esc(nameOf(id))}</button>`).join('')}
+        <button class="btn btn-pri" id="rv-go" style="width:100%;margin-top:.8rem" ${rpick && !busy ? '' : 'disabled'}>تأكيد الصوت</button></div>`;
+    } else if (!sa && s.votingOpen && cur) {
+      if (vc.val === undefined) inner = `<div class="spin" style="margin-top:20vh"></div>`;
+      else if (vc.val) inner = `<div class="card vp-card fade-in"><div style="font-size:3rem">🎉</div><div class="vp-msg">شكراً لتقييمك!</div>
+        <div class="vp-name glow-text">${esc(cur.name)}</div><div class="stars">${[1, 2, 3, 4, 5].map(n => `<span class="star ${vc.val >= n ? 'on' : ''}" style="cursor:default">★</span>`).join('')}</div>
+        <div class="text-mut">بانتظار المشروع التالي، سيظهر هنا تلقائياً.</div></div>`;
+      else inner = `<div class="card vp-card fade-in"><div class="chip">قيّم هذا المشروع</div>
+        <div class="vp-name glow-text">${esc(cur.name)}</div><div class="vp-proj">${esc(cur.project)}</div>${cur.bio ? `<p class="text-mut" style="font-size:.88rem;margin:.4rem 0 0">${esc(cur.bio)}</p>` : ''}${cur.link && safeUrl(cur.link) ? `<a class="btn btn-sm" href="${esc(safeUrl(cur.link))}" target="_blank" rel="noopener noreferrer" style="margin-top:.6rem">🔗 افتح المشروع</a>` : ''}
+        <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="star ${pick >= n ? 'on' : ''}" data-n="${n}" aria-label="${n} من 5">★</button>`).join('')}</div>
+        <div class="star-word">${WORDS[pick]}</div>
+        <button class="btn btn-pri" id="v-go" style="width:100%;margin-top:.8rem" ${pick && !busy ? '' : 'disabled'}>تأكيد التقييم</button>
+        <div class="text-mut" style="font-size:.8rem;margin-top:.6rem">تقييم واحد لكل جهاز ولا يمكن تعديله بعد التأكيد.</div></div>`;
+    } else {
+      const m = {
+        idle: ['⏳', 'لم يبدأ الحفل بعد', 'ستظهر صفحة التصويت هنا تلقائياً عند فتح التقييم.'],
+        draw: ['🎡', 'القرعة جارية…', 'تابعوا الشاشة، وسيُفتح التصويت بعد عرض المتسابق.'],
+        spotlight: ['🎤', cur ? `المتسابق الآن: <b>${esc(cur.name)}</b>` : 'المتسابق يعرض الآن', 'سيُفتح التقييم بعد قليل.'],
+        voting: ['🎤', 'بانتظار فتح التقييم', ''],
+        closed: ['🔒', 'أُغلق التصويت على هذا المشروع', 'بانتظار المتسابق التالي.'],
+        results: ['🏆', 'حان وقت التكريم!', 'تابعوا الشاشة لمعرفة الفائزين.'],
+      }[sa ? 'draw' : s.phase] || ['⏳', 'بانتظار الحفل', ''];
+      inner = msgCard(m[0], m[1], m[2]);
+      const rk = toArr(S.pub && S.pub.ranking);
+      if (!sa && s.phase === 'results' && s.publicAll && rk.length) {
+        inner = `<div class="card vp-card fade-in"><div style="font-size:2.4rem">🏆</div><div class="vp-msg">النتائج النهائية</div><div style="display:grid;gap:.5rem;margin-top:.8rem;text-align:right">${rk.map(r => `<div class="stat"><b>${['', '🥇', '🥈', '🥉'][r.rank] || r.rank} ${esc(r.name)}${r.shared ? ' (مشترك)' : ''}</b><div class="text-mut" style="font-size:.85rem">${esc(r.project)}${c.showScores ? ' · ' + fmt(r.final, 1) + ' / 100' : ''}</div></div>`).join('')}</div></div>`;
+      }
+    }
+    body().innerHTML = `${pageHead(c)}${offline ? '<div class="warnbox" style="margin-bottom:.8rem">⚠ انقطع الاتصال… جارٍ إعادة المحاولة</div>' : ''}${inner}
+      ${DB.mode === 'local' ? '<div style="text-align:center"><a href="#" id="v-new" class="text-mut" style="font-size:.8rem;text-decoration:underline">(تجريبي) محاكاة جهاز جديد</a></div>' : ''}`;
+    $$('.star[data-n]', body()).forEach(b => b.onclick = () => { pick = +b.dataset.n; render(); });
+    $$('.cand', body()).forEach(b => b.onclick = () => { rpick = b.dataset.cand; render(); });
+    const go = $('#v-go');
+    if (go) go.onclick = async () => {
+      const sid = s.currentId; busy = true; render();
+      try { await DB.set(`ceremony/votes/${sid}/${DB.uid}`, pick); vc = { sid, val: pick }; toast('تم تسجيل تقييمك ✓', 'ok'); }
+      catch (e) { toast(errText(e), 'bad', true); }
+      busy = false; render();
+    };
+    const rg = $('#rv-go');
+    if (rg) rg.onclick = async () => {
+      const k = s.runoff.key; busy = true; render();
+      try { await DB.set(`ceremony/runoffVotes/${k}/${DB.uid}`, rpick); rc = { key: k, val: rpick }; toast('تم تسجيل صوتك ✓', 'ok'); }
+      catch (e) { toast(errText(e), 'bad', true); }
+      busy = false; render();
+    };
+    const nd = $('#v-new');
+    if (nd) nd.onclick = ev => { ev.preventDefault(); DB.newDevice(); location.reload(); };
+  };
+
+  DB.ensureAnon().then(() => {
+    if (dead) return;
+    unC = DB.onConn(ok => { offline = !ok; if (!dead && loaded) render(); });
+    unW = watch(['settings', 'students', 'state', 'pub'], () => { loaded = true; sync(); render(); });
+  }).catch(e => { body().innerHTML = `<div class="errbox" style="margin-top:2rem">تعذّر الاتصال: ${esc(errText(e))}<br>تأكد من الإنترنت ومن تفعيل تسجيل الدخول المجهول (Anonymous) في لوحة الخدمة.</div>`; });
+
+  return () => { dead = true; clearTimeout(spT); unW && unW(); unC && unC(); };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8) واجهة لجنة التحكيم
+   ═══════════════════════════════════════════════════════════ */
+function viewJudge(root) {
+  const awake = keepAwake();
+  let dead = false, unW = null, jid = localStorage.getItem('gala_judge') || '';
+  let draft = {}, draftSid = null, mine = {}, busy = false, loginErr = '';
+  root.innerHTML = `<div class="vp"><div id="vp-body"><div class="spin" style="margin-top:30vh"></div></div></div>`;
+  const body = () => $('#vp-body');
+  const loadMine = async () => { try { mine = (await DB.get(`ceremony/judgeScores/${jid}`)) || {}; } catch (e) { mine = {}; } };
+
+  const render = () => {
+    if (dead) return;
+    const c = cfg(), s = stt(), sts = studentsList(), cur = sts.find(x => x.id === s.currentId);
+    if (!jid) {
+      body().innerHTML = `${pageHead(c)}<div class="card vp-card fade-in" style="text-align:right"><div class="vp-msg" style="text-align:center;margin-bottom:.8rem">⚖️ دخول لجنة التحكيم</div>
+        ${c.judges.length ? `<label class="lbl">اختر اسمك</label><select id="j-sel" class="inp">${c.judges.map(j => `<option value="${esc(j.id)}">${esc(j.name)}</option>`).join('')}</select>
+        <label class="lbl" style="margin-top:.8rem">رمز الدخول</label><input id="j-pin" class="inp" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="••••">
+        ${loginErr ? `<div class="text-bad" style="margin-top:.5rem">${esc(loginErr)}</div>` : ''}
+        <button class="btn btn-pri" id="j-go" style="width:100%;margin-top:1rem">دخول</button>` : '<div class="text-mut" style="text-align:center">لم يُضف المشرف أسماء المحكّمين بعد.</div>'}</div>`;
+      const go = $('#j-go');
+      if (go) go.onclick = async () => {
+        go.disabled = true;
+        let ok = false; loginErr = '';
+        try { ok = await DB.judgeLogin($('#j-sel').value, $('#j-pin').value.trim()); } catch (e) { loginErr = errText(e); }
+        if (ok) { jid = $('#j-sel').value; localStorage.setItem('gala_judge', jid); loginErr = ''; await loadMine(); }
+        else if (!loginErr) loginErr = 'الرمز غير صحيح';
+        render();
+      };
+      return;
+    }
+    const me = c.judges.find(j => j.id === jid);
+    const doneCount = Object.keys(mine).length;
+    let inner = '';
+    if (cur && s.currentId !== draftSid) {
+      draftSid = s.currentId; draft = {};
+      const old = mine[s.currentId];
+      if (old && old.c) Object.keys(old.c).forEach(k => { draft[k] = +old.c[k]; });
+    }
+    if (!cur || !(s.judgingOpen || mine[s.currentId])) {
+      const txt = !cur ? 'بانتظار المتسابق التالي…' : 'لم يُفتح التحكيم بعد لهذا المشروع.';
+      inner = `<div class="card vp-card fade-in"><div style="font-size:3rem">⏳</div><div class="vp-msg">${txt}</div></div>`;
+    } else {
+      const open = s.judgingOpen, saved = mine[s.currentId];
+      inner = `<div class="card vp-card fade-in" style="text-align:right">
+        <div style="text-align:center"><div class="chip">${open ? 'التحكيم مفتوح' : 'التحكيم مغلق'}</div><div class="vp-name glow-text">${esc(cur.name)}</div><div class="vp-proj">${esc(cur.project)}</div>${cur.bio ? `<p class="text-mut" style="font-size:.88rem;margin:.4rem 0 0">${esc(cur.bio)}</p>` : ''}${cur.link && safeUrl(cur.link) ? `<a class="btn btn-sm" href="${esc(safeUrl(cur.link))}" target="_blank" rel="noopener noreferrer" style="margin-top:.6rem">🔗 افتح المشروع</a>` : ''}</div>
+        ${c.criteria.map((cr, i) => `<div class="rate-row"><div class="rate-lbl"><span>${esc(cr)}</span><span class="text-gold">${draft['c' + i] || '—'}</span></div>
+          <div class="rate-grid">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button class="rate-btn ${draft['c' + i] === n ? 'on' : ''}" data-i="${i}" data-n="${n}" ${open ? '' : 'disabled'}>${n}</button>`).join('')}</div></div>`).join('')}
+        ${open ? `<button class="btn btn-pri" id="j-save" style="width:100%" ${busy ? 'disabled' : ''}>${saved ? 'تحديث التقييم' : 'حفظ التقييم'}</button>` : ''}
+        ${saved ? `<div class="text-ok" style="text-align:center;margin-top:.6rem">✓ تقييمك المحفوظ: ${(+saved.total).toFixed(1)} / 10</div>` : ''}</div>`;
+    }
+    body().innerHTML = `${pageHead(c)}<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+      <span class="badge ok">${esc(me ? me.name : 'محكّم')}</span><span class="text-mut" style="font-size:.85rem">قيّمت ${doneCount} من ${sts.length}</span>
+      <button class="btn btn-sm" id="j-out">خروج</button></div>${inner}`;
+    $$('.rate-btn', body()).forEach(b => b.onclick = () => { draft['c' + b.dataset.i] = +b.dataset.n; render(); });
+    const sv = $('#j-save');
+    if (sv) sv.onclick = async () => {
+      const vals = c.criteria.map((_, i) => draft['c' + i]);
+      if (vals.some(v => !v)) return toast('قيّم كل المعايير أولاً', 'bad');
+      const total = vals.reduce((a, b) => a + b, 0) / vals.length, sid = s.currentId;
+      const cc = {}; vals.forEach((v, i) => { cc['c' + i] = v; });
+      busy = true; render();
+      try { const rec = { c: cc, total: +total.toFixed(3), ts: Date.now() }; await DB.set(`ceremony/judgeScores/${jid}/${sid}`, rec); mine[sid] = rec; toast('تم حفظ التقييم ✓', 'ok'); }
+      catch (e) { toast(errText(e), 'bad', true); }
+      busy = false; render();
+    };
+    $('#j-out').onclick = () => { jid = ''; localStorage.removeItem('gala_judge'); mine = {}; render(); };
+  };
+
+  (async () => {
+    try {
+      await DB.ensureAnon();
+      if (dead) return;
+      if (jid) { const ok = await DB.get(`ceremony/judgeLogins/${jid}/${DB.uid}`).catch(() => null); if (ok == null) jid = ''; else await loadMine(); }
+      if (dead) return;
+      unW = watch(['settings', 'students', 'state'], render);
+    } catch (e) { body().innerHTML = `<div class="errbox" style="margin-top:2rem">تعذّر الاتصال: ${esc(errText(e))}</div>`; }
+  })();
+  return () => { dead = true; awake(); unW && unW(); };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9) لوحة المشرف
+   ═══════════════════════════════════════════════════════════ */
+const PH = [['idle', 'انتظار'], ['draw', 'قرعة'], ['spotlight', 'عرض'], ['voting', 'تقييم'], ['closed', 'إغلاق'], ['results', 'تكريم']];
+const DEMO = [
+  ['سارة الغامدي', 'مساعد ذكي لتلخيص المحاضرات', 'نظام يحوّل التسجيلات الصوتية إلى ملخصات منظمة وأسئلة مراجعة.'],
+  ['خالد العتيبي', 'توقّع أعطال المعدات الصناعية', 'نموذج تعلّم آلة يتوقع الأعطال قبل حدوثها من بيانات الحساسات.'],
+  ['ريم القحطاني', 'منصة تعلّم لغات بالذكاء الاصطناعي', 'تجربة محادثة صوتية تصحّح النطق وتبني خطة تعلّم مخصصة.'],
+  ['عمر الحربي', 'كشف الأخبار المضلِّلة', 'أداة تحلل الأخبار وتقيّم موثوقية مصادرها.'],
+  ['لينا الدوسري', 'مساعد غذائي بالصور', 'تحليل صور الوجبات وتقدير السعرات والتنبيه للحساسية.'],
+  ['فهد الشهري', 'وكيل دعم العملاء', 'وكيل يجيب عن الاستفسارات ويحوّل الحالات المعقدة لموظف.'],
+  ['نورة المطيري', 'توليد مواد تعليمية مرئية', 'يحوّل الدروس النصية إلى عروض وشروحات مصوّرة.'],
+  ['يوسف الزهراني', 'مطابقة السير الذاتية بعدالة', 'نظام يطابق السير الذاتية مع المهارات المطلوبة دون انحياز.'],
+];
+
+function viewAdmin(root) {
+  let dead = false, unW = null, unA = null, unC = null, iv = 0, raf = 0, first = true;
+  let tab = sessionStorage.getItem('gala_tab') || 'control';
+  let lastSA = false, lastPub = '', lastLive = -1, pendingLogo = null, parsedList = [], navSel = '';
+  const body = () => $('#adm-body');
+
+  const computeAll = () => computeRanking(cfg(), stt(), studentsList(), S.scores, S.votes);
+  const remaining = () => { const s = stt(); return studentsList().filter(x => !s.drawn.includes(x.id)); };
+
+  /* ─────────── الدخول ─────────── */
+  const renderLogin = () => {
+    root.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:1rem"><form id="lg" class="card" style="width:100%;max-width:380px;display:grid;gap:1rem">
+      <div><span class="chip">ADMIN</span></div><h1 class="glow-text" style="font-size:1.8rem;font-weight:900;margin:0">دخول المشرف</h1>
+      <div><label class="lbl">البريد الإلكتروني</label><input class="inp" id="lg-e" type="email" dir="ltr" autocomplete="username" required></div>
+      <div><label class="lbl">كلمة المرور</label><input class="inp" id="lg-p" type="password" dir="ltr" autocomplete="current-password" required></div>
+      <button class="btn btn-pri" type="submit">دخول</button><div id="lg-err" class="text-bad" style="font-size:.9rem"></div>
+      <a href="#/" class="text-mut" style="font-size:.85rem">← الرئيسية</a></form></div>`;
+    $('#lg').onsubmit = async ev => {
+      ev.preventDefault();
+      const err = $('#lg-err'); err.textContent = '';
+      try { await DB.adminLogin($('#lg-e').value.trim(), $('#lg-p').value); }
+      catch (e) {
+        const m = { 'auth/invalid-credential': 'البريد أو كلمة المرور غير صحيحة', 'auth/wrong-password': 'كلمة المرور غير صحيحة', 'auth/user-not-found': 'لا يوجد حساب بهذا البريد', 'auth/invalid-email': 'صيغة البريد غير صحيحة', 'auth/too-many-requests': 'محاولات كثيرة، انتظر قليلاً', 'auth/operation-not-allowed': 'فعّل تسجيل الدخول بالبريد وكلمة المرور في Firebase Authentication', invalid_credentials: 'البريد أو كلمة المرور غير صحيحة', NETWORK: 'تعذّر الاتصال بـ Supabase — تحقق من أن url في الملف هو رابط المشروع (ينتهي بـ .supabase.co) ومن الإنترنت', email_not_confirmed: 'لم يُؤكَّد البريد — أكّده من لوحة Supabase (Users)', over_request_rate_limit: 'محاولات كثيرة، انتظر قليلاً' };
+        err.textContent = m[e.code] || ('تعذّر الدخول: ' + (e.code || e.message));
+      }
+    };
+  };
+  const stopWatch = () => { if (unW) { unW(); unW = null; } clearInterval(iv); };
+  const gate = user => {
+    if (dead) return;
+    if (DB.mode !== 'local' && (!user || user.anon)) { stopWatch(); first = true; renderLogin(); return; }
+    if (unW) return;
+    renderShell();
+    unW = watch(['settings', 'students', 'state', 'votes', 'scores', 'pins', 'pub', 'live', 'runoffVotes'], onData);
+    iv = setInterval(tickAdmin, 250);
+  };
+
+  /* ─────────── الهيكل والتبويبات ─────────── */
+  const ICO = {
+    control: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+    results: '<path d="M6 20V11M12 20V4M18 20v-6"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.7.2 4.5 2.1 4.5 5.3"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+    links: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v1M14 21h2M21 18v3h-3"/>',
+  };
+  const TABS = [['control', 'التحكم'], ['results', 'النتائج'], ['people', 'المشاركون'], ['settings', 'الإعدادات'], ['links', 'الروابط']];
+  const renderShell = () => {
+    root.innerHTML = `<div class="adm"><header class="adm-head">
+      <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap"><span class="chip">ADMIN</span><b style="font-size:1.1rem">لوحة المشرف</b><span id="adm-conn" class="badge">…</span>${DB.mode === 'local' ? '<span class="badge gold">وضع تجريبي محلي</span>' : ''}</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-sm" href="#/stage" target="_blank" rel="noopener">فتح شاشة العرض ↗</a><a class="btn btn-sm" href="#/">الرئيسية</a><button class="btn btn-sm" data-act="logout">خروج</button></div></header>
+      <nav class="topnav">${TABS.map(([k, l]) => `<button class="nav-btn ${tab === k ? 'on' : ''}" data-tab="${k}" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${l}</span></button>`).join('')}</nav>
+      <main id="adm-body"><div style="padding:3rem 0"><div class="spin"></div><p class="text-mut" style="text-align:center;margin-top:1rem">جارٍ تحميل البيانات… إن طال الانتظار تحقق من قواعد Firebase ومن تسجيل الدخول.</p></div></main></div>`;
+    if (unC) unC();
+    unC = DB.onConn(ok => { const b = $('#adm-conn'); if (b) { b.textContent = ok ? 'متصل' : 'غير متصل'; b.className = 'badge ' + (ok ? 'ok' : 'bad'); } });
+  };
+  const setTab = t => {
+    tab = t; sessionStorage.setItem('gala_tab', t); pendingLogo = null;
+    $$('.nav-btn', root).forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    renderTab();
+  };
+  const renderTab = () => ({ control: tControl, results: tResults, people: tPeople, settings: tSettings, links: tLinks }[tab] || tControl)();
+  const updateTab = () => {
+    if (tab === 'control') ctlUpdate();
+    else if (tab === 'results') resUpdate();
+    else if (tab === 'people') peopleUpdate();
+    else if (tab === 'settings') renderJudges();
+  };
+
+  /* ─────────── تدفق البيانات ─────────── */
+  const onData = () => {
+    if (dead) return;
+    syncLive(); autoPublish();
+    if (first) { first = false; renderTab(); return; }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!dead && $('#adm-body')) updateTab(); });
+  };
+  const tickAdmin = () => {
+    const sa = spinActive(stt(), DB.serverNow());
+    if (sa !== lastSA) { lastSA = sa; if (tab === 'control' && $('#c-main')) ctlUpdate(); }
+    const el = $('#a-timer'); if (!el) return;
+    const c = cfg(), s = stt(), ms = timerMs(s.timer, c.timerSeconds, DB.serverNow());
+    const early = !!(s.timer && s.timer.early);
+    el.textContent = fmtClock(early ? (s.timer.used || 0) : ms);
+    el.classList.toggle('warn', !early && ms <= 30000 && !!(s.timer && (s.timer.running || ms === 0)));
+    el.title = early ? 'أنهى مبكراً — الوقت المستغرق' : '';
+  };
+  const syncLive = () => {
+    const s = stt();
+    const n = s.currentId ? Object.keys((S.votes || {})[s.currentId] || {}).length : 0;
+    const cur = (S.live && S.live.voters) || 0;
+    if (n !== cur && n !== lastLive) { lastLive = n; DB.set('ceremony/live/voters', n || null).catch(() => { lastLive = -1; }); }
+  };
+  const autoPublish = () => {
+    const s = stt();
+    if (s.phase !== 'results') { lastPub = ''; return; }
+    const pr = publicRanking(computeAll().ranking), j = stable(pr);
+    if (j !== stable(toArr(S.pub && S.pub.ranking)) && j !== lastPub) { lastPub = j; DB.set('ceremony/public/ranking', pr.length ? pr : null).catch(() => { lastPub = ''; }); }
+  };
+  /* ═════════ تبويب التحكم ═════════ */
+  const B = (act, label, cls = 'btn-pri', extra = '') => `<button class="btn ${cls}" data-act="${act}" ${extra}>${label}</button>`;
+  const tControl = () => {
+    const c = cfg(), t = stt().timer, tot = (t && t.total) || c.timerSeconds;
+    body().innerHTML = `<div style="display:grid;gap:1rem" class="grid lg:grid-cols-3">
+      <section class="card lg:col-span-2" id="c-main"></section>
+      <section class="card"><h3 class="h3">المؤقت</h3><div class="timer-adm" id="a-timer">--:--</div>
+        <div style="display:flex;gap:.5rem;align-items:end;margin-top:.6rem"><div style="flex:1"><label class="lbl">دقائق</label><input id="t-m" type="number" min="0" max="99" class="inp" value="${Math.floor(tot / 60)}"></div>
+        <div style="flex:1"><label class="lbl">ثواني</label><input id="t-s" type="number" min="0" max="59" class="inp" value="${tot % 60}"></div><button class="btn" data-act="tSet">ضبط</button></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem">${B('tGo', '▶ تشغيل', 'btn-ok')}${B('tPause', '⏸ إيقاف', '')}${B('tReset', '↺ إعادة', '')}</div>
+        <div style="margin-top:.5rem">${B('tFinish', '✅ أنهى مبكراً (إيقاف + عرض الزمن المستغرق)', 'btn-sm')}</div></section>
+      <section class="card" id="c-vote"></section>
+      <section class="card lg:col-span-2" id="c-nav"></section>
+      <section class="card lg:col-span-3" id="c-draw"></section></div>`;
+    $('#c-nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') navSel = e.target.value; });
+    ctlUpdate();
+  };
+  const ctlUpdate = () => {
+    if (!$('#c-main')) return;
+    setHTML($('#c-main'), mainHTML()); setHTML($('#c-vote'), voteHTML()); setHTML($('#c-draw'), drawHTML()); setHTML($('#c-nav'), navHTML());
+    tickAdmin();
+  };
+  const mainHTML = () => {
+    const s = stt(), sts = studentsList(), cur = sts.find(x => x.id === s.currentId), rem = sts.filter(x => !s.drawn.includes(x.id)).length, sa = spinActive(s, DB.serverNow());
+    const steps = PH.map(([k, l]) => `<span class="step ${s.phase === k ? 'on' : ''}">${l}</span>`).join('');
+    let acts = '';
+    const undo = s.drawn.length ? B('undo', 'تراجع عن آخر سحب', '') : '';
+    switch (s.phase) {
+      case 'idle': acts = B('start', 'ابدأ الحفل ←') + (s.drawn.length ? B('toResults', 'كشف النتائج', '') : ''); break;
+      case 'draw': acts = B('spin', '🎡 اسحب اسماً', 'btn-pri', (sa || !rem) ? 'disabled' : '') + undo + (s.drawn.length && !sa ? B('toResults', 'الانتقال إلى النتائج', '') : ''); break;
+      case 'spotlight': acts = B('openEval', 'فتح التقييم (جمهور + محكّمون)', 'btn-ok', sa ? 'disabled' : '') + undo; break;
+      case 'voting': acts = B('closeEval', 'إغلاق التقييم', 'btn-bad') + undo; break;
+      case 'closed': acts = (rem ? B('next', 'المتسابق التالي ←') : '') + B('reopen', 'إعادة فتح التقييم', '') + B('toResults', 'كشف النتائج والتكريم', rem ? '' : 'btn-pri') + undo; break;
+      case 'results': {
+        const rk = toArr(S.pub && S.pub.ranking), order = revealOrderOf(rk);
+        acts = B('revealNext', `اكشف التالي (${Math.min(s.reveal, order.length)}/${order.length})`, 'btn-pri', s.reveal >= order.length ? 'disabled' : '') + B('revealAll', '⚡ اكشف الكل الآن (للجميع)', s.publicAll ? 'btn-ok' : '', s.publicAll ? 'disabled' : '') + B('revealReset', 'إخفاء الكل', '') + B('backResults', '← رجوع للتقييم', '');
+        break;
+      }
+      default: acts = B('start', 'ابدأ الحفل ←');
+    }
+    const info = sa ? '<div class="warnbox">🎡 القرعة تدور… سيظهر المتسابق على الشاشة بعد انتهائها. النتيجة محسومة ولا تحتاج إبقاء هذه الصفحة مفتوحة.</div>' : '';
+    const curBox = cur ? `<div class="stat" style="text-align:right;margin-bottom:.8rem"><div class="text-mut" style="font-size:.78rem">المتسابق الحالي</div><div style="font-size:1.3rem;font-weight:900">${esc(cur.name)}</div><div class="text-mut">${esc(cur.project)}</div></div>` : '';
+    let resBox = '';
+    if (s.phase === 'results') {
+      const rk = toArr(S.pub && S.pub.ranking);
+      resBox = `<div class="stat" style="text-align:right;margin-top:.8rem"><div class="text-mut" style="font-size:.78rem">النتيجة (لك فقط حتى تكشفها)</div>${rk.map(r => `<div>${['', '🥇', '🥈', '🥉'][r.rank]} ${esc(r.name)} — ${fmt(r.final, 1)}${r.shared ? ' (مشترك)' : ''}</div>`).join('') || '—'}</div>`;
+    }
+    return `<h3 class="h3">سير الحفل</h3><div class="stepper">${steps}</div>${info}${curBox}
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">${acts}</div>
+      <div class="text-mut" style="font-size:.85rem;margin-top:.8rem">تم عرض ${s.drawn.length} · المتبقي ${rem} · الإجمالي ${sts.length}</div>${resBox}`;
+  };
+  const voteHTML = () => {
+    const s = stt(), cur = s.currentId, n = cur ? Object.keys((S.votes || {})[cur] || {}).length : 0;
+    const jt = cfg().judges.length, js = cur ? Object.keys(S.scores || {}).filter(j => S.scores[j] && S.scores[j][cur]).length : 0;
+    return `<h3 class="h3">التقييم المباشر</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0"><div class="stat"><div class="stat-n">${n}</div><div class="stat-l">صوّت من الجمهور</div></div><div class="stat"><div class="stat-n">${js}/${jt}</div><div class="stat-l">محكّمون قيّموا</div></div></div>
+      <div style="display:grid;gap:.5rem">${B('toggleVote', s.votingOpen ? 'إغلاق تصويت الجمهور' : 'فتح تصويت الجمهور', s.votingOpen ? 'btn-bad' : 'btn-ok', cur ? '' : 'disabled')}${B('toggleJudge', s.judgingOpen ? 'إغلاق التحكيم' : 'فتح التحكيم', s.judgingOpen ? 'btn-bad' : 'btn-ok', cur ? '' : 'disabled')}</div>
+      ${DB.mode === 'local' ? `<div style="margin-top:.6rem">${B('simulate', '🧪 محاكاة تقييمات (تجريبي)', 'btn-sm', cur ? '' : 'disabled')}</div>` : ''}`;
+  };
+  const navHTML = () => {
+    const s = stt(), sts = studentsList(), cur = s.currentId;
+    if (!navSel || !sts.some(x => x.id === navSel)) navSel = cur || '';
+    const opts = sts.map(x => `<option value="${esc(x.id)}" ${x.id === navSel ? 'selected' : ''}>${s.drawn.includes(x.id) ? '✓ ' : ''}${esc(x.name)}</option>`).join('');
+    return `<h3 class="h3">تنقّل مرن بين المراحل</h3>
+      <p class="text-mut" style="font-size:.85rem;margin-top:0">انتقل إلى أي مرحلة (مع تأكيد). للمراحل الخاصة بمتسابق اختره أولاً — ويمكنك العودة لمتسابق سبق عرضه دون حذف تقييماته.</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;margin-bottom:.7rem"><div style="flex:1;min-width:200px"><label class="lbl">المتسابق</label><select id="nav-sel" class="inp"><option value="">— اختر —</option>${opts}</select></div>
+      ${B('resetCurrent', 'تصفير تقييمات الحالي', 'btn-sm btn-bad', cur ? '' : 'disabled')}</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">${PH.map(([k, l]) => B('goPhase', l, s.phase === k ? 'btn-pri' : '', `data-ph="${k}"`)).join('')}</div>`;
+  };
+  const drawHTML = () => {
+    const s = stt(), sts = studentsList(), rem = sts.filter(x => !s.drawn.includes(x.id));
+    return `<h3 class="h3">اختيار يدوي احتياطي</h3><div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:end">
+      <div style="flex:1;min-width:200px"><label class="lbl">المتبقون (${rem.length})</label><select id="man-sel" class="inp">${rem.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div>
+      ${B('manualPick', 'اعتماد', '', rem.length && !spinActive(s, DB.serverNow()) ? '' : 'disabled')}</div>
+      <div class="text-mut" style="font-size:.85rem;margin-top:.8rem">تم سحبهم: ${s.drawn.map((id, i) => `${i + 1}. ${esc(nameOf(id))}`).join(' · ') || '—'}</div>`;
+  };
+
+  /* ═════════ تبويب النتائج ═════════ */
+  const tResults = () => {
+    body().innerHTML = `<div style="display:grid;gap:1rem">
+      <section class="card"><h3 class="h3">طريقة احتساب الفائزين</h3><div id="r-scoring"></div></section>
+      <section class="card" id="r-ties" hidden></section>
+      <section class="card"><div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;margin-bottom:.6rem"><h3 class="h3" style="margin:0">جدول النتائج</h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">${B('exportCsv', 'تصدير CSV', 'btn-sm')}${B('exportJson', 'نسخة احتياطية JSON', 'btn-sm')}${B('exportPng', 'صورة المنصة', 'btn-sm')}</div></div>
+        <div id="r-table" class="tbl-wrap"></div></section></div>`;
+    mountScoring($('#r-scoring')); resUpdate();
+  };
+  const mountScoring = el => {
+    if (!el) return;
+    const sc = cfg().scoring;
+    const seg = (m, l) => `<button type="button" class="seg ${sc.mode === m ? 'on' : ''}" data-m="${m}">${l}</button>`;
+    el.innerHTML = `<div class="segs">${seg('judges', 'التحكيم فقط')}${seg('audience', 'الجمهور فقط')}${seg('mix', 'مزيج بنسب')}</div>
+      <div ${sc.mode === 'mix' ? '' : 'hidden'}><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>التحكيم <b id="p-j">${sc.judgesPct}</b>%</span><span>الجمهور <b id="p-a">${100 - sc.judgesPct}</b>%</span></div>
+      <input type="range" min="0" max="100" step="5" value="${sc.judgesPct}" class="range" id="p-range"></div>
+      <p class="text-mut" style="font-size:.85rem;margin:.5rem 0 0">درجة التحكيم = متوسط تقييمات المحكّمين ÷ 10، ودرجة الجمهور = متوسط النجوم ÷ 5، كلاهما من 100. يمكن تغيير الطريقة حتى بعد انتهاء التصويت وتُعاد الحسابات فوراً.</p>`;
+    $$('.seg', el).forEach(b => b.onclick = async () => {
+      await DB.set('ceremony/settings/scoring', { mode: b.dataset.m, judgesPct: cfg().scoring.judgesPct });
+      mountScoring(el);
+    });
+    const r = $('#p-range', el);
+    if (r) {
+      r.oninput = () => { $('#p-j', el).textContent = r.value; $('#p-a', el).textContent = 100 - r.value; };
+      r.onchange = async () => { await DB.set('ceremony/settings/scoring', { mode: cfg().scoring.mode, judgesPct: +r.value }); };
+    }
+  };
+  const resUpdate = () => {
+    if (!$('#r-table')) return;
+    const comp = computeAll(), c = cfg(), s = stt();
+    const medal = r => ['', '🥇', '🥈', '🥉'][r] || r;
+    const rows = comp.ranking.map(r => `<tr class="${r.rank <= 3 ? 'r' + r.rank : ''}"><td style="font-weight:900;font-size:1.1rem">${medal(r.rank)}</td>
+      <td><b>${esc(r.name)}</b><span class="sub">${esc(r.project)}</span></td>
+      <td>${fmt(r.judge, 1)}<span class="sub">${r.judgeCount} محكّم</span></td>
+      <td>${fmt(r.audience, 1)}<span class="sub">${r.voters} مصوّت · ${fmt(r.avgStars, 2)}★</span></td>
+      <td style="font-weight:900;color:var(--c1);font-size:1.1rem">${fmt(r.final, 2)}</td>
+      <td>${r.tied ? '<span class="badge gold">تعادل</span>' : (r.shared ? '<span class="badge">مشترك</span>' : '')}</td></tr>`).join('');
+    setHTML($('#r-table'), comp.ranking.length ? `<table class="tbl"><thead><tr><th>المركز</th><th>المتسابق</th><th>التحكيم /100</th><th>الجمهور /100</th><th>النهائية</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="text-mut">لا توجد نتائج بعد. تظهر المشاريع التي تم سحبها هنا.</p>');
+    // لوحة التعادل
+    const ties = $('#r-ties'); if (!ties) return;
+    let h = '';
+    if (s.runoff && s.runoff.open) {
+      const total = Object.keys((S.runoffVotes || {})[s.runoff.key] || {}).length;
+      h = `<h3 class="h3">🗳️ جولة تصويت حسم جارية</h3><p>المتنافسون: <b>${Object.keys(s.runoff.cand || {}).map(id => esc(nameOf(id))).join(' ⟷ ')}</b></p><p class="text-mut">الأصوات المستلمة: ${total} (تظهر الشاشة QR للجمهور)</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">${B('runoffClose', 'إغلاق الجولة وإعلان الفائز', 'btn-pri')}${B('runoffCancel', 'إلغاء الجولة', '')}</div>`;
+    } else if (comp.unresolved.length || comp.resolved.length) {
+      h = comp.unresolved.map(u => {
+        const pb = (act, label, mode) => `<button class="btn btn-sm ${c.tieMode === mode ? 'btn-pri' : ''}" data-act="${act}" data-key="${esc(u.key)}">${label}</button>`;
+        const left = u.rows.length - u.partial.length;
+        return `<div class="tie"><div><b>⚠ تعادل على المركز ${u.start + 1}</b> بين: ${u.rows.map(r => esc(r.name)).join(' ⟷ ')}
+          <div class="text-mut" style="font-size:.85rem">تعادلوا في النتيجة والتحكيم والجمهور وعدد المصوّتين. يجب حسمه قبل منصة التكريم.${u.partial.length ? ` (تمت قرعة ${u.partial.length}، يتبقى ${left})` : ''}</div></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">${pb('tieShared', 'مركز مشترك', 'shared')}${pb('tieWheel', u.partial.length ? 'تابع القرعة' : 'قرعة بالعجلة', 'wheel')}${pb('tieRunoff', 'جولة تصويت حسم', 'runoff')}</div></div>`;
+      }).join('') + comp.resolved.map(u => `<div class="tie done"><div>✓ حُسم التعادل على المركز ${u.start + 1}: ${u.rows.map(r => esc(r.name)).join(' ⟷ ')} <span class="badge ok">${u.type === 'shared' ? 'مركز مشترك' : 'قرعة/تصويت'}</span></div>
+        <div>${`<button class="btn btn-sm" data-act="tieClear" data-key="${esc(u.key)}">إلغاء الحسم</button>`}</div></div>`).join('');
+    }
+    ties.hidden = !h; setHTML(ties, h);
+  };
+
+  /* ═════════ تبويب المشاركين ═════════ */
+  const tPeople = () => {
+    body().innerHTML = `<div style="display:grid;gap:1rem" class="grid lg:grid-cols-2">
+      <section class="card"><h3 class="h3">لصق قائمة المشاركين</h3>
+        <p class="text-mut" style="font-size:.88rem;margin-top:0">كل سطر: <code dir="ltr">الاسم | عنوان المشروع | النبذة | رابط المشروع</code> (النبذة والرابط اختياريان، النبذة حتى 300 حرف، والرابط يبدأ بـ https://). يمكن اللصق من Excel أيضاً.</p>
+        <textarea id="pp-text" class="inp" rows="9" placeholder="سارة الغامدي | مساعد ذكي للتلخيص | نظام يلخّص المحاضرات | https://example.com/sara"></textarea>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">${B('previewList', 'معاينة', '')}${B('applyList', 'اعتماد القائمة', 'btn-pri', 'id="pp-apply" disabled')}${B('loadDemo', 'بيانات تجريبية', 'btn-sm')}</div>
+        <div id="pp-prev" style="margin-top:.8rem"></div></section>
+      <section class="card"><h3 class="h3">القائمة الحالية <span id="pp-cnt" class="text-mut" style="font-size:.85rem"></span></h3><div id="pp-list"></div></section></div>`;
+    peopleUpdate();
+  };
+  const peopleUpdate = () => {
+    const l = $('#pp-list'); if (!l) return;
+    const sts = studentsList(), s = stt();
+    $('#pp-cnt').textContent = `(${sts.length})`;
+    setHTML(l, sts.length ? sts.map((x, i) => `<div class="person"><div><b>${i + 1}. ${esc(x.name)}</b><div class="text-mut" style="font-size:.85rem">${esc(x.project)}${x.link ? ' · <span dir="ltr">🔗</span>' : ''}</div></div>${s.drawn.includes(x.id) ? '<span class="badge ok">عُرض</span>' : ''}</div>`).join('') : '<p class="text-mut">لا يوجد مشاركون بعد.</p>');
+  };
+
+  /* ═════════ تبويب الإعدادات ═════════ */
+  const tSettings = () => {
+    const c = cfg(); pendingLogo = null;
+    body().innerHTML = `<div style="display:grid;gap:1rem" class="grid lg:grid-cols-2">
+      <section class="card" style="display:grid;gap:.8rem;align-content:start"><h3 class="h3" style="margin:0">هوية الحفل</h3>
+        <div><label class="lbl">عنوان الحفل</label><input id="s-title" class="inp" value="${esc(c.title)}"></div>
+        <div><label class="lbl">عنوان فرعي</label><input id="s-sub" class="inp" value="${esc(c.subtitle)}"></div>
+        <div><label class="lbl">الشعار (اختياري)</label><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><img id="s-logo-prev" class="st-logo" style="height:${Math.min(c.logoSize, 110)}px" alt="" ${c.logo ? `src="${esc(c.logo)}"` : 'hidden'}><input type="file" id="s-logo" accept="image/*" class="inp" style="flex:1;min-width:180px">${B('logoClear', 'إزالة', 'btn-sm')}</div>
+          <label class="lbl" style="margin-top:.5rem">حجم الشعار على شاشة العرض: <b id="s-lsz-v">${c.logoSize}</b> px</label><input id="s-lsize" type="range" min="40" max="220" step="5" value="${c.logoSize}" style="width:100%;accent-color:var(--c1)">
+          <p class="text-mut" style="font-size:.78rem;margin:.3rem 0 0">يُفضّل PNG بخلفية شفافة وبشكل أفقي؛ يُصغَّر تلقائياً حتى 480px.</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div><label class="lbl">مدة المؤقت — دقائق</label><input id="s-tm" type="number" min="0" max="99" class="inp" value="${Math.floor(c.timerSeconds / 60)}"></div><div><label class="lbl">ثواني</label><input id="s-ts" type="number" min="0" max="59" class="inp" value="${c.timerSeconds % 60}"></div></div>
+        <div><label class="lbl">معايير التحكيم (معيار في كل سطر)</label><textarea id="s-crit" class="inp" rows="4">${esc(c.criteria.join('\n'))}</textarea></div>
+        <label class="chk"><input type="checkbox" id="s-scores" ${c.showScores ? 'checked' : ''}> إظهار النتيجة الرقمية على منصة التكريم</label>
+        <label class="chk"><input type="checkbox" id="s-voters" ${c.showVoters ? 'checked' : ''}> إظهار عدّاد المصوّتين على شاشة العرض</label>
+        <label class="chk"><input type="checkbox" id="s-sound" ${c.sound ? 'checked' : ''}> المؤثرات الصوتية على شاشة العرض</label>
+        <div><label class="lbl">شكل القرعة على شاشة العرض</label><div class="segs" style="margin:0">${[['reel', 'شريط أسماء'], ['wheel', 'عجلة']].map(([v, l]) => `<label class="seg ${c.drawStyle === v ? 'on' : ''}" style="display:inline-flex;align-items:center;gap:.4rem"><input type="radio" name="drawstyle" value="${v}" ${c.drawStyle === v ? 'checked' : ''} style="accent-color:var(--c1)"> ${l}</label>`).join('')}</div></div>
+        <div><label class="lbl">طريقة حسم التعادل الافتراضية</label><div class="segs" style="margin:0">${[['shared', 'مركز مشترك'], ['wheel', 'قرعة بالعجلة'], ['runoff', 'جولة تصويت']].map(([v, l]) => `<label class="seg ${c.tieMode === v ? 'on' : ''}" style="display:inline-flex;align-items:center;gap:.4rem"><input type="radio" name="tiemode" value="${v}" ${c.tieMode === v ? 'checked' : ''} style="accent-color:var(--c1)"> ${l}</label>`).join('')}</div></div>
+        ${B('saveSettings', 'حفظ الإعدادات', 'btn-pri')}</section>
+      <div style="display:grid;gap:1rem;align-content:start">
+        <section class="card"><h3 class="h3">طريقة احتساب الفائزين</h3><div id="s-scoring"></div></section>
+        <section class="card"><h3 class="h3">لجنة التحكيم</h3><div id="judges-box"></div>
+          <div style="display:flex;gap:.5rem;margin-top:.7rem"><input id="j-name" class="inp" placeholder="اسم المحكّم"><button class="btn" data-act="addJudge">إضافة</button></div></section>
+        <section class="card"><h3 class="h3">الأمان</h3><ul class="text-mut" style="font-size:.88rem;line-height:1.9;padding-inline-start:1.2rem;margin:0">
+          <li>حماية المشرف الحقيقية = حساب Firebase + قواعد الأمان (ملف database.rules.json).</li>
+          <li>منع التصويت المتكرر يعتمد على هوية الجهاز المجهولة ويُفرض في القواعد؛ وهو حماية معقولة وليست مطلقة (يتجاوزه التصفح الخاص أو مسح بيانات المتصفح).</li>
+          <li>رمز المحكّم يتحقق منه الخادم عبر القواعد.</li></ul></section>
+        <section class="card" style="border-color:rgba(255,92,122,.4)"><h3 class="h3">منطقة الخطر</h3><div style="display:flex;gap:.5rem;flex-wrap:wrap">${B('newCycle', 'دورة جديدة (تصفير القرعة والتقييمات)', 'btn-bad')}<a class="btn" href="#/setup">إعدادات الاتصال</a></div></section></div></div>`;
+    mountScoring($('#s-scoring')); renderJudges();
+    $('#s-lsize').oninput = e => { $('#s-lsz-v').textContent = e.target.value; $('#s-logo-prev').style.height = Math.min(+e.target.value, 110) + 'px'; };
+    $('#s-logo').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => {
+        const k = Math.min(1, 480 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        pendingLogo = cv.toDataURL('image/png');
+        const p = $('#s-logo-prev'); p.src = pendingLogo; p.hidden = false; URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    };
+  };
+  const renderJudges = () => {
+    const box = $('#judges-box'); if (!box) return;
+    const js = cfg().judges, pins = S.pins || {};
+    setHTML(box, js.length ? js.map(j => `<div class="person"><div><b>${esc(j.name)}</b><div class="text-mut" style="font-size:.85rem">رمز الدخول: <b dir="ltr" style="color:var(--c1);letter-spacing:.2em">${esc(pins[j.id] || '—')}</b></div></div>
+      <div style="display:flex;gap:.4rem"><button class="btn btn-sm" data-act="newPin" data-id="${esc(j.id)}">رمز جديد</button><button class="btn btn-sm btn-bad" data-act="delJudge" data-id="${esc(j.id)}">حذف</button></div></div>`).join('') : '<p class="text-mut" style="margin:0">لم تُضف أسماء المحكّمين بعد.</p>');
+  };
+
+  /* ═════════ تبويب الروابط ═════════ */
+  const tLinks = () => {
+    const items = [['vote', '📱 الجمهور (QR التصويت)', 'اعرضه على الشاشة أو اطبعه'], ['judge', '⚖️ لجنة التحكيم', 'QR منفصل للمحكّمين'], ['stage', '🖥️ شاشة العرض', 'افتحه على جهاز البروجكتر']];
+    body().innerHTML = `${location.protocol === 'file:' ? '<div class="warnbox" style="margin-bottom:1rem">الملف مفتوح من القرص (file://). انشره على رابط https (Firebase Hosting أو GitHub Pages) حتى تعمل الأكواد على الهواتف.</div>' : ''}
+      ${DB.mode !== 'local' && !embeddedCfg() ? '<div class="warnbox" style="margin-bottom:1rem">روابط QR تحمل إعدادات الاتصال داخلها لأن الملف لا يتضمنها. لأكواد أبسط وأوضح: ضع إعدادات Firebase/Supabase في أعلى ملف index.html قبل النشر.</div>' : ''}
+      <div style="display:grid;gap:1rem" class="grid md:grid-cols-3">${items.map(([r, t, d]) => {
+      const link = shareLink(r);
+      return `<section class="card" style="text-align:center"><h3 class="h3">${t}</h3><p class="text-mut" style="font-size:.85rem;margin-top:0">${d}</p>
+        <div style="width:min(100%,240px);aspect-ratio:1/1;margin:0 auto .7rem;border-radius:14px;overflow:hidden;background:#fff">${qrSvg(link)}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-sm" data-act="copyLink" data-r="${r}">نسخ الرابط</button><button class="btn btn-sm" data-act="fullQR" data-r="${r}">ملء الشاشة</button><button class="btn btn-sm" data-act="printQR" data-r="${r}" data-t="${esc(t)}">طباعة</button></div></section>`;
+    }).join('')}</div>`;
+  };
+
+  /* ═════════ الإجراءات ═════════ */
+  const readTimer = () => (+$('#t-m').value || 0) * 60 + (+$('#t-s').value || 0);
+  const resetCycleData = () => Promise.all(['state', 'votes', 'judgeScores', 'runoffVotes', 'public', 'live'].map(k => DB.remove('ceremony/' + k)));
+  const dl = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  const ACT = {
+    logout: async () => { await DB.adminLogout(); if (DB.mode === 'local') location.hash = '#/'; },
+    /* سير الحفل */
+    start: async () => {
+      if (!studentsList().length) { toast('أضف قائمة المشاركين أولاً', 'bad'); setTab('people'); return; }
+      await DB.update('ceremony/state', { phase: 'draw' });
+    },
+    // الاختيار يُحسم ويُحفظ فوراً (لحظة الضغط)، والشاشات تعرض الدوران ثم تكشف الاسم
+    spin: async () => {
+      const rem = remaining();
+      if (!rem.length) return toast('انتهت القائمة', 'bad');
+      if (spinActive(stt(), DB.serverNow())) return;
+      const ids = rem.map(x => x.id), target = ids[randInt(ids.length)];
+      await ACT.commitDraw(target, { id: randId(8), ids, targetId: target, startedAt: DB.serverNow() + 400, duration: 7000, purpose: 'draw' });
+    },
+    commitDraw: async (id, spin = null) => {
+      const s = stt(), t = cfg().timerSeconds, drawn = [...s.drawn.filter(x => x !== id), id];
+      await DB.update('ceremony/state', { phase: 'spotlight', currentId: id, drawn, spin, votingOpen: false, judgingOpen: false, runoff: null, reveal: 0, timer: { total: t, running: false, remaining: t * 1000, endsAt: 0 } });
+    },
+    manualPick: async () => { const id = $('#man-sel') && $('#man-sel').value; if (!id) return; await ACT.commitDraw(id); },
+    undo: async () => {
+      const s = stt(), id = s.drawn[s.drawn.length - 1];
+      if (!id) return;
+      if (!(await modal({ title: 'تراجع عن آخر سحب', body: `سيُعاد <b>${esc(nameOf(id))}</b> إلى القرعة وتُحذف تقييماته وأصواته.`, ok: 'تراجع', danger: true }))) return;
+      const ops = [DB.remove('ceremony/votes/' + id)];
+      Object.keys(S.scores || {}).forEach(j => ops.push(DB.remove(`ceremony/judgeScores/${j}/${id}`)));
+      const upd = { phase: 'draw', currentId: null, drawn: s.drawn.slice(0, -1).length ? s.drawn.slice(0, -1) : null, votingOpen: false, judgingOpen: false, spin: null, runoff: null, timer: null, reveal: 0 };
+      Object.keys(s.ties).forEach(k => { if (k.split('_').includes(id)) upd['tieResolutions/' + k] = null; });
+      await Promise.all(ops); await DB.update('ceremony/state', upd);
+    },
+    openEval: () => DB.update('ceremony/state', { phase: 'voting', votingOpen: true, judgingOpen: true }),
+    closeEval: () => DB.update('ceremony/state', { phase: 'closed', votingOpen: false, judgingOpen: false }),
+    reopen: () => DB.update('ceremony/state', { phase: 'voting', votingOpen: true, judgingOpen: true }),
+    toggleVote: () => DB.update('ceremony/state', { votingOpen: !stt().votingOpen }),
+    toggleJudge: () => DB.update('ceremony/state', { judgingOpen: !stt().judgingOpen }),
+    next: () => DB.update('ceremony/state', { phase: 'draw', currentId: null, votingOpen: false, judgingOpen: false, timer: null, spin: null }),
+    toResults: async () => {
+      const comp = computeAll();
+      if (spinActive(stt(), DB.serverNow())) return toast('انتظر انتهاء القرعة', 'bad');
+      if (!comp.rows.length) return toast('لا توجد نتائج بعد', 'bad');
+      if (comp.unresolved.length) { toast('هناك تعادل يؤثر على المنصة — احسمه أولاً', 'bad', true); setTab('results'); return; }
+      // فحص أخير قبل الكشف: هل ينقص شيء؟
+      const w = [], c0 = cfg(), m = c0.scoring.mode, left = remaining().length;
+      if (left) w.push(`لم يُسحب بعد ${left} متسابق، ولن يظهروا في المنصة`);
+      const noJ = comp.rows.filter(r => !r.judgeCount).map(r => r.name), noV = comp.rows.filter(r => !r.voters).map(r => r.name);
+      if (m !== 'audience' && noJ.length) w.push('بلا أي تقييم من المحكّمين: ' + noJ.join('، '));
+      if (m !== 'judges' && noV.length) w.push('بلا أي تصويت من الجمهور: ' + noV.join('، '));
+      if (w.length && !(await modal({ title: 'تنبيه قبل كشف النتائج', body: w.map(x => '• ' + esc(x)).join('<br>'), ok: 'اكشف رغم ذلك', cancel: 'رجوع' }))) return;
+      const pr = publicRanking(comp.ranking); lastPub = stable(pr);
+      await DB.set('ceremony/public/ranking', pr);
+      await DB.update('ceremony/state', { phase: 'results', reveal: 0, publicAll: null, votingOpen: false, judgingOpen: false, spin: null, runoff: null });
+    },
+    backResults: () => DB.update('ceremony/state', { phase: 'closed', reveal: 0, publicAll: null }),
+    revealNext: async () => {
+      const s = stt(), order = revealOrderOf(toArr(S.pub && S.pub.ranking));
+      if (s.reveal < order.length) await DB.set('ceremony/state/reveal', s.reveal + 1);
+    },
+    revealReset: () => DB.update('ceremony/state', { reveal: 0, publicAll: null }),
+    revealAll: async () => {
+      const order = revealOrderOf(toArr(S.pub && S.pub.ranking));
+      if (!order.length) return;
+      if (!(await modal({ title: 'كشف الكل الآن', body: 'ستظهر المنصة كاملة على شاشة العرض، ويظهر الترتيب الكامل لجميع المشاركين على هواتفهم.', ok: 'اكشف الكل' }))) return;
+      await DB.update('ceremony/state', { reveal: order.length, publicAll: true });
+    },
+    goPhase: async b => {
+      const ph = b.dataset.ph, s = stt(), L = (PH.find(x => x[0] === ph) || [])[1] || ph;
+      if (spinActive(s, DB.serverNow())) return toast('انتظر انتهاء القرعة', 'bad');
+      if (ph === s.phase && ph !== 'spotlight' && ph !== 'voting' && ph !== 'closed') return;
+      if (ph === 'results') { if (!(await modal({ title: 'الانتقال إلى التكريم', body: 'سيُجرى الفحص الأخير قبل كشف النتائج.', ok: 'تابع' }))) return; return ACT.toResults(); }
+      const upd = { phase: ph, spin: null, runoff: null, reveal: 0, publicAll: null, votingOpen: false, judgingOpen: false };
+      let msg = `الانتقال إلى مرحلة «${L}».`;
+      if (ph === 'idle' || ph === 'draw') { upd.currentId = null; upd.timer = null; }
+      else {
+        const id = navSel || s.currentId;
+        if (!id || !studentsList().some(x => x.id === id)) return toast('اختر المتسابق أولاً', 'bad');
+        upd.currentId = id;
+        if (!s.drawn.includes(id)) upd.drawn = [...s.drawn, id];
+        if (id !== s.currentId) { const tt = cfg().timerSeconds; upd.timer = { total: tt, running: false, remaining: tt * 1000, endsAt: 0 }; }
+        if (ph === 'voting') { upd.votingOpen = true; upd.judgingOpen = true; }
+        msg += `<br>المتسابق: <b>${esc(nameOf(id))}</b>`;
+        if (!s.drawn.includes(id)) msg += '<br><span class="text-mut">لم يُسحب بعد وسيُضاف لقائمة من عُرضوا.</span>';
+      }
+      if (!(await modal({ title: 'تأكيد الانتقال', body: msg, ok: 'انتقل' }))) return;
+      await DB.update('ceremony/state', upd);
+    },
+    resetCurrent: async () => {
+      const id = stt().currentId; if (!id) return;
+      if (!(await modal({ title: 'تصفير التقييمات', body: `ستُحذف أصوات الجمهور وتقييمات المحكّمين للمتسابق <b>${esc(nameOf(id))}</b> ليُعاد تقييمه.`, ok: 'صفّر', danger: true }))) return;
+      const ops = [DB.remove('ceremony/votes/' + id)];
+      Object.keys(S.scores || {}).forEach(j => ops.push(DB.remove(`ceremony/judgeScores/${j}/${id}`)));
+      await Promise.all(ops); toast('تم التصفير ✓', 'ok');
+    },
+    /* المؤقت */
+    tFinish: async () => {
+      const c = cfg(), t = stt().timer || { total: c.timerSeconds };
+      const rem = t.running ? Math.max(0, t.endsAt - DB.serverNow()) : (t.remaining != null ? t.remaining : t.total * 1000);
+      await DB.set('ceremony/state/timer', { total: t.total, running: false, remaining: rem, endsAt: 0, early: true, used: Math.max(0, t.total * 1000 - rem) });
+    },
+    tSet: async () => { const sec = clamp(readTimer(), 5, 5999); await DB.set('ceremony/state/timer', { total: sec, running: false, remaining: sec * 1000, endsAt: 0 }); },
+    tGo: async () => {
+      const c = cfg(), t = stt().timer || { total: c.timerSeconds, remaining: c.timerSeconds * 1000 };
+      if (t.running) return;
+      const rem = t.remaining != null ? t.remaining : t.total * 1000;
+      if (rem <= 0) return toast('أعد ضبط المؤقت أولاً', 'bad');
+      await DB.set('ceremony/state/timer', { total: t.total, running: true, remaining: rem, endsAt: DB.serverNow() + rem });
+    },
+    tPause: async () => {
+      const t = stt().timer; if (!t || !t.running) return;
+      await DB.set('ceremony/state/timer', { total: t.total, running: false, remaining: Math.max(0, t.endsAt - DB.serverNow()), endsAt: 0 });
+    },
+    tReset: async () => { const t = stt().timer, tot = (t && t.total) || cfg().timerSeconds; await DB.set('ceremony/state/timer', { total: tot, running: false, remaining: tot * 1000, endsAt: 0 }); },
+    /* التعادل */
+    tieShared: b => DB.update('ceremony/state', { ['tieResolutions/' + b.dataset.key]: { type: 'shared', done: true } }),
+    tieWheel: async b => {
+      if (spinActive(stt(), DB.serverNow())) return;
+      const key = b.dataset.key, res = stt().ties[key] || {}, done = toArr(res.order);
+      const ids = key.split('_').filter(id => !done.includes(id));
+      if (ids.length < 2) return;
+      const target = ids[randInt(ids.length)], order = [...done, target];
+      const left = key.split('_').filter(id => !order.includes(id));
+      let fin = false;
+      if (left.length === 1) { order.push(left[0]); fin = true; } else if (!left.length) fin = true;
+      const spin = { id: randId(8), ids, targetId: target, startedAt: DB.serverNow() + 400, duration: 7000, purpose: 'tie', tieKey: key };
+      await DB.update('ceremony/state', { ['tieResolutions/' + key]: { type: 'order', order, done: fin }, spin });
+    },
+    tieRunoff: async b => {
+      const key = b.dataset.key, cand = {};
+      key.split('_').forEach(id => { cand[id] = true; });
+      await DB.remove('ceremony/runoffVotes/' + key);
+      await DB.update('ceremony/state', { runoff: { open: true, key, cand }, phase: stt().phase === 'results' ? 'closed' : stt().phase });
+    },
+    runoffClose: async () => {
+      const r = stt().runoff; if (!r) return;
+      const votes = Object.values((S.runoffVotes || {})[r.key] || {}), cand = Object.keys(r.cand || {});
+      const tally = Object.fromEntries(cand.map(id => [id, 0]));
+      votes.forEach(v => { if (tally[v] != null) tally[v]++; });
+      const order = cand.slice().sort((a, b) => tally[b] - tally[a]);
+      let tie = !votes.length;
+      for (let i = 0; i < order.length - 1; i++) if (tally[order[i]] === tally[order[i + 1]]) tie = true;
+      if (tie) { await DB.update('ceremony/state', { runoff: null }); return toast('لم تُحسم الجولة (تعادل أو لا أصوات). اختر طريقة أخرى.', 'bad', true); }
+      await DB.update('ceremony/state', { runoff: null, ['tieResolutions/' + r.key]: { type: 'order', order, done: true } });
+      toast('حُسم التعادل بالتصويت ✓', 'ok');
+    },
+    runoffCancel: () => DB.update('ceremony/state', { runoff: null }),
+    tieClear: b => DB.update('ceremony/state', { ['tieResolutions/' + b.dataset.key]: null }),
+    /* التصدير */
+    exportCsv: () => {
+      const comp = computeAll();
+      if (!comp.ranking.length) return toast('لا توجد نتائج', 'bad');
+      dl('results.csv', new Blob([buildCSV(comp.ranking, cfg().judges)], { type: 'text/csv;charset=utf-8' }));
+    },
+    exportJson: () => {
+      const dump = { exportedAt: new Date().toISOString(), settings: S.settings, students: S.students, state: S.state, votes: S.votes, judgeScores: S.scores, runoffVotes: S.runoffVotes, ranking: computeAll().ranking };
+      dl('gala-backup-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json', new Blob([JSON.stringify(dump, null, 1)], { type: 'application/json' }));
+    },
+    exportPng: async () => {
+      const pr = publicRanking(computeAll().ranking), c = cfg();
+      if (!pr.length) return toast('لا توجد نتائج', 'bad');
+      try { await document.fonts.load('700 40px Tajawal'); } catch (e) { /* خط احتياطي */ }
+      const W = 1600, H = 900, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const x = cv.getContext('2d');
+      const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#070A14'); g.addColorStop(1, '#141B2E'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const tg = x.createLinearGradient(400, 0, 1200, 0); tg.addColorStop(0, '#00E5FF'); tg.addColorStop(1, '#7C4DFF');
+      x.fillStyle = tg; x.font = '800 54px Tajawal, sans-serif'; x.fillText(c.title, W / 2, 90);
+      x.fillStyle = '#8A94B2'; x.font = '500 28px Tajawal, sans-serif'; x.fillText('الفائزون', W / 2, 150);
+      const fit = (t, mw) => { let s = t; while (s.length > 1 && x.measureText(s).width > mw) s = s.slice(0, -1); return s === t ? t : s + '…'; };
+      const cols = { 2: { cx: 1130, h: 300, c: '#C9D4E8' }, 1: { cx: 800, h: 430, c: '#FFC857' }, 3: { cx: 470, h: 220, c: '#E39A5B' } };
+      [1, 2, 3].forEach(rank => {
+        const items = pr.filter(r => r.rank === rank), cc = cols[rank], bw = 300, top = H - cc.h - 40;
+        x.fillStyle = cc.c; x.fillRect(cc.cx - bw / 2, top, bw, cc.h);
+        x.fillStyle = '#04101a'; x.font = '900 120px Tajawal, sans-serif'; x.fillText(String(rank), cc.cx, top + cc.h / 2);
+        items.forEach((r, i) => {
+          const y = top - 30 - (items.length - 1 - i) * 90;
+          x.fillStyle = '#EAF0FF'; x.font = '800 38px Tajawal, sans-serif'; x.fillText(fit(r.name, 380), cc.cx, y - 28);
+          x.fillStyle = '#8A94B2'; x.font = '500 24px Tajawal, sans-serif'; x.fillText(fit(r.project, 380), cc.cx, y + 6);
+          if (c.showScores) { x.fillStyle = '#FFC857'; x.font = '800 26px Tajawal, sans-serif'; x.fillText(r.final.toFixed(1) + ' / 100', cc.cx, y + 38); }
+        });
+      });
+      cv.toBlob(b => dl('podium.png', b), 'image/png');
+    },
+    /* الإعدادات */
+    saveSettings: async () => {
+      const sec = Math.max(5, (+$('#s-tm').value || 0) * 60 + (+$('#s-ts').value || 0));
+      const crit = $('#s-crit').value.split('\n').map(x => x.trim()).filter(Boolean);
+      const upd = {
+        logoSize: +$('#s-lsize').value || 90, title: $('#s-title').value.trim() || DEF.title, subtitle: $('#s-sub').value.trim(), timerSeconds: sec,
+        criteria: crit.length ? crit : DEF.criteria, showScores: $('#s-scores').checked, showVoters: $('#s-voters').checked, sound: $('#s-sound').checked,
+        tieMode: (document.querySelector('input[name=tiemode]:checked') || {}).value || 'wheel',
+        drawStyle: (document.querySelector('input[name=drawstyle]:checked') || {}).value === 'wheel' ? 'wheel' : 'reel',
+      };
+      if (pendingLogo !== null) upd.logo = pendingLogo || null;
+      await DB.update('ceremony/settings', upd); pendingLogo = null;
+      toast('تم حفظ الإعدادات ✓', 'ok');
+    },
+    logoClear: () => { pendingLogo = ''; const p = $('#s-logo-prev'); if (p) p.hidden = true; toast('اضغط «حفظ الإعدادات» لتأكيد الإزالة'); },
+    addJudge: async () => {
+      const inp = $('#j-name'), name = inp.value.trim();
+      if (!name) return toast('اكتب اسم المحكّم', 'bad');
+      const id = 'j' + Date.now().toString(36), pin = String(1000 + randInt(9000));
+      await DB.set('ceremony/judgePins/' + id, pin);
+      await DB.set('ceremony/settings/judges', [...cfg().judges, { id, name }]);
+      inp.value = '';
+    },
+    delJudge: async b => {
+      const id = b.dataset.id;
+      if (!(await modal({ title: 'حذف المحكّم', body: 'ستُحذف تقييماته المحفوظة أيضاً.', ok: 'حذف', danger: true }))) return;
+      await Promise.all([DB.remove('ceremony/judgePins/' + id), DB.remove('ceremony/judgeScores/' + id), DB.remove('ceremony/judgeLogins/' + id)]);
+      const rest = cfg().judges.filter(j => j.id !== id);
+      await DB.set('ceremony/settings/judges', rest.length ? rest : null);
+    },
+    newPin: b => DB.set('ceremony/judgePins/' + b.dataset.id, String(1000 + randInt(9000))),
+    newCycle: async () => {
+      if (!(await modal({ title: 'دورة جديدة', body: 'سيتم تصفير القرعة وكل التقييمات والأصوات. تبقى الإعدادات وقائمة المشاركين والمحكّمون.', ok: 'متابعة', danger: true }))) return;
+      if (!(await modal({ title: 'تأكيد نهائي', body: 'لا يمكن التراجع عن هذا الإجراء.', typed: 'تصفير', ok: 'صفّر الآن', danger: true }))) return;
+      await resetCycleData(); toast('بدأت دورة جديدة ✓', 'ok');
+    },
+    /* المشاركون */
+    previewList: () => {
+      parsedList = parseStudents($('#pp-text').value);
+      const bad = parsedList.filter(r => r.errors.length).length;
+      $('#pp-apply').disabled = !parsedList.length || bad > 0;
+      $('#pp-prev').innerHTML = parsedList.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>الاسم</th><th>المشروع</th><th>الوصف</th><th>الرابط</th><th>الحالة</th></tr></thead><tbody>${parsedList.map(r => `<tr><td>${r.line}</td><td>${esc(r.name) || '—'}</td><td>${esc(r.project) || '—'}</td><td>${r.bio.length}</td><td>${r.link ? '🔗' : '—'}</td><td>${r.errors.length ? `<span class="badge bad">${esc(r.errors.join('، '))}</span>` : (r.warn ? `<span class="badge gold">${esc(r.warn)}</span>` : '<span class="badge ok">سليم</span>')}</td></tr>`).join('')}</tbody></table></div>
+        <p class="${bad ? 'text-bad' : 'text-ok'}" style="font-size:.9rem">${bad ? `${bad} سطر يحتاج إصلاحاً قبل الاعتماد` : `${parsedList.length} مشارك جاهز للاعتماد`}</p>` : '<p class="text-mut">لا توجد أسطر.</p>';
+    },
+    applyList: async () => {
+      if (!parsedList.length || parsedList.some(r => r.errors.length)) return;
+      if (!(await modal({ title: 'اعتماد القائمة', body: `سيُستبدل المشاركون الحاليون بـ <b>${parsedList.length}</b> مشارك ويُصفَّر الحفل (القرعة والتقييمات).`, ok: 'اعتماد', danger: true }))) return;
+      const obj = {}; parsedList.forEach((r, i) => { obj['s' + (i + 1)] = { name: r.name, project: r.project, bio: r.bio, ...(r.link ? { link: r.link } : {}), order: i + 1 }; });
+      await resetCycleData(); await DB.set('ceremony/students', obj);
+      toast('تم تحديث القائمة ✓', 'ok');
+    },
+    loadDemo: async () => {
+      if (!(await modal({ title: 'بيانات تجريبية', body: 'ستُستبدل القائمة الحالية ويُصفَّر الحفل، وتُضاف 3 أسماء محكّمين إن لم يوجد محكّمون.', ok: 'تحميل' }))) return;
+      const obj = {}; DEMO.forEach((r, i) => { obj['s' + (i + 1)] = { name: r[0], project: r[1], bio: r[2], order: i + 1 }; });
+      await resetCycleData(); await DB.set('ceremony/students', obj);
+      if (!cfg().judges.length) {
+        const js = ['د. محمد السبيعي', 'م. أمل الجهني', 'أ. سلطان العنزي'].map((name, i) => ({ id: 'jd' + (i + 1), name }));
+        for (const j of js) await DB.set('ceremony/judgePins/' + j.id, String(1000 + randInt(9000)));
+        await DB.set('ceremony/settings/judges', js);
+      }
+      toast('تم تحميل البيانات التجريبية ✓', 'ok');
+    },
+    simulate: async () => {
+      const s = stt(); if (!s.currentId) return;
+      const upd = {}, n = 12 + randInt(10), c = cfg();
+      for (let i = 0; i < n; i++) upd[`votes/${s.currentId}/sim${i}_${randId(3)}`] = 3 + randInt(3);
+      c.judges.forEach(j => { const cc = {}; let sum = 0; c.criteria.forEach((_, i) => { const v = 6 + randInt(5); cc['c' + i] = v; sum += v; }); upd[`judgeScores/${j.id}/${s.currentId}`] = { c: cc, total: +(sum / c.criteria.length).toFixed(3), ts: Date.now() }; });
+      for (const [k, v] of Object.entries(upd)) await DB.set('ceremony/' + k, v);
+      toast('أُضيفت تقييمات تجريبية', 'ok');
+    },
+    /* الروابط */
+    copyLink: async b => { try { await navigator.clipboard.writeText(shareLink(b.dataset.r)); toast('تم نسخ الرابط ✓', 'ok'); } catch (e) { toast('تعذّر النسخ — انسخه يدوياً', 'bad'); } },
+    fullQR: b => {
+      const link = shareLink(b.dataset.r), root2 = $('#modal-root');
+      root2.innerHTML = `<div class="qr-full"><div class="qrbig">${qrSvg(link)}</div></div>`;
+      root2.firstChild.onclick = () => { root2.innerHTML = ''; };
+    },
+    printQR: b => {
+      const w = window.open('', '_blank');
+      if (!w) return toast('اسمح بالنوافذ المنبثقة للطباعة', 'bad');
+      w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>QR</title><body style="font-family:Tajawal,Arial,sans-serif;text-align:center;padding:40px"><h1>${esc(b.dataset.t)}</h1><div style="width:420px;margin:30px auto">${qrSvg(shareLink(b.dataset.r))}</div><p style="font-size:20px">${esc(cfg().title)}</p></body></html>`);
+      w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
+    },
+  };
+
+  const onClick = async e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) return setTab(t.dataset.tab);
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const fn = ACT[b.dataset.act];
+    if (!fn) return;
+    b.disabled = true;
+    try { await fn(b); } catch (err) { console.error(err); toast(errText(err), 'bad', true); }
+    finally { if (document.contains(b)) b.disabled = false; }
+  };
+  root.addEventListener('click', onClick);
+  unA = DB.onAuth(gate);
+
+  return () => { dead = true; root.removeEventListener('click', onClick); stopWatch(); unA && unA(); unC && unC(); cancelAnimationFrame(raf); };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10) الموجّه (Router) + الإقلاع
+   ═══════════════════════════════════════════════════════════ */
+const ROUTES = { '': viewHome, stage: viewStage, admin: viewAdmin, judge: viewJudge, vote: viewVote, setup: viewSetup };
+let cleanup = null;
+
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, q] = h.split('?');
+  return { path: path || '', params: new URLSearchParams(q || '') };
+}
+function mount() {
+  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  const { path } = parseHash(), root = $('#app');
+  root.innerHTML = '';
+  window.scrollTo(0, 0);
+  const fn = (!DB || path === 'setup') ? viewSetup : (ROUTES[path] || viewHome);
+  const r = fn(root);
+  if (typeof r === 'function') cleanup = r;
+}
+
+async function boot() {
+  // إعدادات الاتصال القادمة مع الرابط (عند عدم تضمينها في الملف)
+  const c = parseHash().params.get('c');
+  if (c && !embeddedCfg()) {
+    try {
+      const o = JSON.parse(decodeURIComponent(escape(atob(c))));
+      if (o && o.sb && o.url && o.key) { localStorage.setItem('gala_sbcfg', JSON.stringify({ url: o.url, key: o.key })); localStorage.removeItem('gala_fbcfg'); }
+      else if (o && o.apiKey) { localStorage.setItem('gala_fbcfg', JSON.stringify(o)); localStorage.removeItem('gala_sbcfg'); }
+    } catch (e) { /* تجاهل */ }
+  }
+  const rdj = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const sbStored = rdj('gala_sbcfg'), fbStored = rdj('gala_fbcfg');
+  const sb = window.GALA_SUPABASE_CONFIG || (!window.GALA_FIREBASE_CONFIG && sbStored && sbStored.url && sbStored.key ? sbStored : null);
+  const fb = sb ? null : (window.GALA_FIREBASE_CONFIG || (fbStored && fbStored.apiKey ? fbStored : null));
+  try {
+    if (sb) {
+      SB_CFG = sb;
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test(String(sb.url || ''))) throw new Error('رابط Supabase غير صحيح: يجب أن يكون بالشكل https://رمز-المشروع.supabase.co وليس رابط موقعك أو GitHub');
+      SB_CFG = sb; DB = await makeSupabaseDB(sb);
+    }
+    else if (fb) { FB_CFG = fb; DB = await makeFirebaseDB(fb); }
+    else if (localStorage.getItem('gala_mode') === 'local') DB = makeLocalDB();
+  } catch (e) { console.error(e); bootError = e; DB = null; }
+  addEventListener('hashchange', mount);
+  mount();
+}
+boot();
+</script>
+</body>
+</html>
