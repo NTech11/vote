@@ -1263,7 +1263,7 @@ function viewHome(root) {
     <div class="icon-badge">${icon}</div><div><div style="font-weight:800;font-size:1.15rem">${title}</div><div class="text-mut" style="font-size:.85rem">${sub}</div></div></a>`;
   root.innerHTML = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem">
     <div style="text-align:center" class="fade-in">
-      <span class="chip">TECH · GALA</span>
+      <span class="chip">NOOR TECH</span>
       <h1 class="glow-text" style="font-size:clamp(2rem,6vw,4rem);font-weight:900;margin:.8rem 0 .3rem">حفل ختام الدورة</h1>
       <p class="text-mut" style="margin:0">اختر الواجهة المناسبة</p>
     </div>
@@ -1283,7 +1283,7 @@ function viewSetup(root) {
   const cur = modeLabel();
   const failName = SB_CFG ? 'Supabase' : 'Firebase';
   root.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:1rem"><div class="card" style="width:100%;max-width:680px;display:grid;gap:1rem">
-    <div><span class="chip">TECH · GALA</span></div>
+    <div><span class="chip">NOOR TECH</span></div>
     <h1 class="glow-text" style="font-size:2rem;font-weight:900;margin:0">إعداد الاتصال</h1>
     ${bootError ? `<div class="errbox">تعذّر الاتصال بـ ${failName}: ${esc(bootError.message || bootError)}<br>تأكد من الإنترنت ومن صحة الإعدادات.</div>` : ''}
     <div>الحالة الحالية: <b>${cur}</b></div>
@@ -1384,7 +1384,7 @@ function viewStage(root) {
 
   const rIdle = c => {
     main().innerHTML = `${c.showClock ? `<div class="st-clock st-clock-abs"><div class="st-time" id="st-time" dir="ltr">${clockParts().t}</div><div class="st-date" id="st-date">${clockParts().d}</div></div>` : ''}<div class="center-col fade-in">${c.logo ? `<img class="idle-logo" src="${esc(c.logo)}" alt="">` : ''}
-      <span class="chip">TECH · GALA</span><h1 class="idle-title glow-text">${esc(c.title)}</h1>
+      <span class="chip">NOOR TECH</span><h1 class="idle-title glow-text">${esc(c.title)}</h1>
       <p class="idle-sub">${esc(c.subtitle)}</p><div class="pulse-line"></div><div class="idle-wait">بانتظار بدء الحفل…</div></div>`;
   };
 
